@@ -89,8 +89,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .specRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 
 /* speed block: Min, down, value, up, Max */
-.speedBlock{display:inline-flex;align-items:stretch;height:46px;background:var(--bg2);border:1px solid var(--ctl);border-radius:var(--r);overflow:hidden}
+.speedBlock{position:relative;display:inline-flex;align-items:stretch;height:46px;background:var(--bg2);border:1px solid var(--ctl);border-radius:var(--r);overflow:hidden}
 .speedBlock>*+*{border-left:1px solid var(--line)}
+/* SP bar: the filled share of the bottom edge is SP spent out of 32, in the card's own colour */
+.spBar{position:absolute;left:0;right:0;bottom:0;height:4px;pointer-events:none;background:linear-gradient(to right,var(--card,var(--acc)) var(--sp,0%),var(--bg3) 0)}
+.speedBlock>.spBar,.speedBlock>.spBar+*{border-left:0}
 .speedBlock>button{border-top:0;border-right:0;border-bottom:0;border-radius:0;background:transparent;min-height:0;padding:0 10px;font-size:12px;font-weight:600;color:var(--fg2)}
 .speedBlock>button:hover{background:var(--bg3);color:var(--fg)}
 .spdVal{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:78px;padding:0 8px;line-height:1.15}

@@ -312,3 +312,17 @@ test('each Pokémon has its own reset',async t=>{
   assert.equal(a.state().anchors[1].spec.para,true);assert.equal(a.d.activeElement.dataset.act,'reset');
   assert.deepEqual(a.errors,[]);
 });
+test('the Speed box shows the share of 32 SP spent, in the card colour',async t=>{
+  const a=await app({compare:true});t.after(a.close);
+  const bar=h=>a.q(h+' .spBar').style.getPropertyValue('--sp');
+  assert.equal(bar('#cmpMine'),'100.00%');
+  a.input('#cmpMine .fld[data-k=sp] input','16');assert.equal(bar('#cmpMine'),'50.00%');
+  a.click('#cmpMine [data-speed=min]');assert.equal(bar('#cmpMine'),'0.00%');
+  a.click('#cmpMine [data-speed=up]');assert.equal(bar('#cmpMine'),'3.13%');
+  a.click('#cmpPreset [data-preset=base]');assert.equal(bar('#cmpOpponent'),'0.00%');
+  a.click('#viewTiers');a.input('#search','Jolteon');a.click('tr[data-row] [data-act=pin]');
+  const anchor=a.state().anchors[0];
+  assert.equal(a.q('.acard').style.getPropertyValue('--card'),anchor.color);assert.equal(bar('.acard'),'100.00%');
+  a.q('.acard [data-speed=down]').click();assert.equal(bar('.acard'),(a.state().anchors[0].spec.sp/32*100).toFixed(2)+'%');
+  assert.deepEqual(a.errors,[]);
+});
