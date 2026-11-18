@@ -6,215 +6,62 @@
 <title>Champions Speed Tiers</title>
 <meta name="description" content="Compare Pokémon Champions Speed tiers, plan teams, and share matchups with Regulation M-C data.">
 <style>
-:root{
-  --bg:#f5f6f8;--bg2:#ffffff;--bg3:#eceef2;--fg:#1b1e24;--fg2:#5b6270;--line:#d9dde4;
-  --acc:#2f6fed;--acc2:#e6eefc;--faster:#1f9d55;--slower:#d64545;--tie:#c98a00;--anchor:#7c3aed;--anchorbg:#f1e9ff;
-  --band:#f0f2f6;--shadow:0 6px 24px rgba(0,0,0,.14);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#12141a;--bg2:#1a1d25;--bg3:#232733;--fg:#e6e8ee;--fg2:#9aa2b3;--line:#2d3240;
-  --acc:#5b8cff;--acc2:#1f2b48;--faster:#3ccb77;--slower:#ff6b6b;--tie:#f0b429;--anchor:#a78bfa;--anchorbg:#2a2140;
-  --band:#161922;--shadow:0 6px 24px rgba(0,0,0,.5);
-}}
-:root[data-theme="dark"]{
-  --bg:#12141a;--bg2:#1a1d25;--bg3:#232733;--fg:#e6e8ee;--fg2:#9aa2b3;--line:#2d3240;
-  --acc:#5b8cff;--acc2:#1f2b48;--faster:#3ccb77;--slower:#ff6b6b;--tie:#f0b429;--anchor:#a78bfa;--anchorbg:#2a2140;
-  --band:#161922;--shadow:0 6px 24px rgba(0,0,0,.5);
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{padding-bottom:40px}
-button,select,input{font:inherit;color:inherit}
-button{background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
-button:hover{border-color:var(--acc)}
-button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-button.sm{padding:2px 7px;font-size:12px}
-button.ghost{background:transparent}
-button.danger{border-color:var(--slower);color:var(--slower)}
-input[type=text],input[type=number],input[type=search],select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
-input[type=range]{accent-color:var(--acc)}
-.muted{color:var(--fg2)}
-#top{position:sticky;top:0;z-index:20;background:var(--bg2);box-shadow:0 2px 8px rgba(0,0,0,.12)}
-header{border-bottom:1px solid var(--line);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-header h1{font-size:16px;margin:0 8px 0 0;white-space:nowrap}
-.group{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.group .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg2);margin-right:2px}
-.toolbar{padding:6px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border-bottom:1px solid var(--line);background:var(--bg)}
-.tagchip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px;font-size:12px;border:1px solid transparent;cursor:pointer;background:var(--bg3)}
-.tagchip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.tagchip.on{border-color:var(--fg)}
-.tagchip.mini{padding:0 6px;font-size:11px;cursor:default}
-.colchips{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.colchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--bg2);cursor:grab;font-size:12px;user-select:none}
-.colchip.hidden{opacity:.45}
-.colchip.sort{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.colchip .x{cursor:pointer;opacity:.7}
-.colchip .x:hover{opacity:1}
-.colchip.dragover{outline:2px dashed var(--acc)}
-main{padding:0 14px}
-table{border-collapse:separate;border-spacing:0;width:auto;table-layout:auto;font-variant-numeric:tabular-nums}
-thead th{position:sticky;top:var(--topH,0px);z-index:5;background:var(--bg2);border-bottom:2px solid var(--line);padding:6px 8px;text-align:right;font-weight:600;font-size:12px;cursor:pointer;white-space:nowrap;position:sticky}
-thead th{overflow:visible}
-.rz{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:6}
-.rz:hover,.rz.active{background:var(--acc)}
-body.resizing{cursor:col-resize;user-select:none}
-tbody td.clip{overflow:hidden;text-overflow:ellipsis}
-thead th.l{text-align:left}
-thead th.sort{color:var(--acc)}
-thead th.sort::after{content:" ▼"}
-tbody td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-tbody td.l{padding-right:14px}
-tbody td.l{text-align:left}
-tbody tr.band{background:var(--band)}
-tbody tr:hover td{background:var(--acc2)}
-tbody tr.anchorrow td{background:var(--anchorbg)}
-tbody tr.divider td{background:var(--anchor);color:#fff;text-align:center;font-weight:600;padding:2px;font-size:12px}
-.spr{width:28px;height:28px;vertical-align:middle;image-rendering:auto;margin-right:6px;background:var(--bg3);border-radius:6px}
-.name{cursor:pointer;font-weight:500}
-.name:hover{text-decoration:underline}
-.mega{font-size:10px;color:var(--fg2);margin-left:4px}
-.type{display:inline-block;font-size:9px;line-height:1;padding:2px 4px;border-radius:3px;color:#fff;margin-left:3px;text-transform:uppercase;font-weight:700;vertical-align:middle}
-.cell{cursor:help}
-.cell.sortcol{font-weight:700}
-.cell .ov{color:var(--anchor);font-size:9px;vertical-align:super}
-.badge{display:inline-block;min-width:78px;text-align:center;border-radius:5px;padding:1px 6px;font-size:12px;font-weight:600}
-.badge.faster{color:var(--faster);background:color-mix(in srgb,var(--faster) 14%,transparent)}
-.badge.slower{color:var(--slower);background:color-mix(in srgb,var(--slower) 14%,transparent)}
-.badge.tie{color:var(--tie);background:color-mix(in srgb,var(--tie) 16%,transparent)}
-.badge.self{color:var(--anchor)}
-.rowactions button{visibility:visible}
-.rowactions{position:sticky;right:0;background:var(--bg2);z-index:2}
-/* dock */
-#dock{background:var(--anchorbg);border-bottom:2px solid var(--anchor);padding:4px 14px 6px;display:flex;flex-direction:column;gap:4px;max-height:52vh;overflow:auto;scrollbar-gutter:stable}
-.dockhead{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:12px}
-.acard{border:1px solid var(--line);border-left:5px solid var(--anchor);border-radius:8px;background:var(--bg2);padding:4px 10px;display:flex;flex-direction:column;flex-shrink:0;min-width:0;gap:2px}
-.acard.dragover{outline:2px dashed var(--acc)}
-.ahead{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
-.grip{cursor:grab;color:var(--fg2);user-select:none;letter-spacing:-2px}
-.aname{font-weight:600}
-.tline{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:var(--fg2);align-items:center}
-.tline .tst{white-space:nowrap}
-.tline .tst b{color:var(--fg)}
-/* Reserve three lines even when idle. Hover content must never resize the dock. */
-.hov{font-size:12px;line-height:1.4;color:var(--fg2);height:calc(4.2em + 12px);flex:none;overflow:auto;overflow-wrap:anywhere;scrollbar-gutter:stable;border-top:1px solid var(--line);padding:6px 0}
-.tchip{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--tie);border-radius:6px;padding:1px 6px;cursor:pointer;background:var(--bg2);font-size:12px}
-.tchip .x{opacity:.6}.tchip .x:hover{opacity:1;color:var(--slower)}
-td.cell.target{outline:2px solid var(--tie);outline-offset:-2px;border-radius:4px}
-td.cell .tg{font-size:10px;margin-right:2px}
-tbody tr.anchorrow td:first-child{box-shadow:inset 4px 0 0 var(--arow,var(--anchor))}
-tbody tr.divider td{background:var(--dcol,var(--anchor))}
-#dock .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:100%}
-.big{font-size:22px;font-weight:700;color:var(--anchor);min-width:52px}
-.ctl{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--fg2)}
-.ctl > *{font-size:13px;color:var(--fg)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{border:0;border-radius:0;padding:3px 8px;background:var(--bg2)}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button.on{background:var(--acc);color:#fff}
-#solve{font-size:12px;color:var(--fg2)}
-.summ{font-size:12px;color:var(--fg2)}
-.dockline{flex-basis:100%;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-#solve b{color:var(--fg)}
-/* modal */
-.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto}
-.modal{color:var(--fg);border:1px solid var(--line);background:var(--bg2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;min-width:0;max-width:720px;width:calc(100% - 24px);max-height:calc(100dvh - 32px);overflow:auto}
-.modal h2{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.modal h3{margin:14px 0 6px;font-size:13px;color:var(--fg2);text-transform:uppercase;letter-spacing:.04em}
-.frow{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:flex-end;margin:6px 0}
-.list{max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
-.list .it{display:flex;align-items:center;gap:8px;padding:4px 8px;cursor:pointer;border-bottom:1px solid var(--line)}
-.list .it:hover{background:var(--acc2)}
-.steps{font-size:12px;color:var(--fg2);margin:4px 0 0 0;padding-left:16px}
-.steps b{color:var(--fg)}
-.tagrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.tagrow input[type=color]{width:28px;height:24px;padding:0;border:0;background:none}
-.stat{font-size:11px;color:var(--fg2)}
-footer{padding:14px;color:var(--fg2);font-size:11px}
-kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11px;background:var(--bg3)}
-.help{cursor:help;border-bottom:1px dotted var(--fg2)}
-.modal::backdrop{background:rgba(0,0,0,.55)}
-button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.name,.cellButton,.sortButton{background:transparent;border:0;padding:2px 0;color:inherit;font:inherit}
-.name{font-weight:600;text-align:left}.cellButton{width:100%;min-width:34px;text-align:right}.sortButton{font-weight:600}
-.colchip button{border:0;background:transparent;padding:2px 4px;font-size:inherit}
-.guide{margin:10px 14px;padding:12px 16px;border:1px solid var(--acc);border-radius:8px;background:var(--acc2);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.guide p{margin:3px 0}.guide .stepsline{display:flex;gap:8px 20px;flex-wrap:wrap}.guide .done{color:var(--faster);font-weight:600}
-#notice{margin:8px 14px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg2)}
-#notice:empty{display:none}
-.setupName{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tableRegion{overflow:auto;max-height:75vh;border:1px solid var(--line);border-radius:8px}
-.tableRegion thead th{top:0}
-main{padding-top:10px}.tableRegion table{min-width:100%}
-.list button.it{width:100%;text-align:left;background:transparent;border-radius:0}
-label input,textarea{max-width:100%}textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%}
-@media (max-width:800px){
-  .badge{min-width:60px}#top{position:static}#dock{max-height:45vh}
-  button,button.sm,input,select{min-height:40px}input[type=checkbox]{min-height:0}
-  header,.toolbar{padding:8px}.group{gap:6px}.toolbar{gap:10px}
-  main{padding:8px}.tableRegion{max-height:70vh}
-  .cellButton{min-width:44px}.rowactions button{min-width:40px}
-  .modal{padding:14px}.frow{gap:12px}.ctl{font-size:14px}
-  #dock{padding:8px}.guide{margin:8px}.colchip button{min-width:36px}
-  .hov{height:calc(5.6em + 12px)}
-}
-/*__COMPARE_CSS__*/
+/*__CSS__*/
 </style>
 </head>
 <body>
 <div class="appShell">
 <header class="appHeader">
-  <div class="brand"><span class="brandMark" aria-hidden="true">↗</span><div><h1>Speed tiers <span id="regulation" class="regBadge"></span></h1><span class="brandSub">Pokémon Champions</span></div></div>
-  <nav class="viewNav" aria-label="Workspace"><button id="viewCompare" aria-pressed="true">Compare</button><button id="viewTiers" aria-pressed="false">Full tiers</button></nav>
-  <div class="appActions"><span class="setupName muted" id="setupName"></span><button id="btnSetups">Setups</button><button id="btnShare" class="primary">Share</button>
+  <div class="brand"><h1>Speed Tiers</h1><span class="regBadge">Pokémon Champions · Regulation <span id="regulation"></span></span></div>
+  <nav class="seg viewNav" aria-label="Workspace"><button id="viewCompare" aria-pressed="true">Compare</button><button id="viewTiers" aria-pressed="false">Full tiers</button></nav>
+  <div class="appActions"><span class="setupName muted" id="setupName"></span><button id="btnSetups">Setups</button><button id="btnShare">Share</button>
   <details class="appMenu"><summary aria-label="More options">More</summary><div class="menuPanel">
     <button id="btnExport">Export JSON</button><button id="btnImport">Import JSON</button><button id="btnTheme">Change theme</button><button id="btnHelp">Help</button><button id="btnReset" class="danger">Reset setup</button>
   </div></details></div>
 </header>
 <div id="notice" role="status" aria-live="polite"></div>
 <div class="fieldBar" aria-label="Battle conditions">
-  <div class="group weatherGroup"><span class="fieldLabel">Weather</span><span class="seg" id="weatherSeg"></span></div>
-  <div class="group"><button id="btnTR">Trick Room</button><button id="twA" title="Tailwind for your Pokémon (side A)">Your Tailwind</button><button id="twB" title="Tailwind for the opponent (side B)">Opponent Tailwind</button></div>
-  <details class="fieldMore"><summary>More conditions</summary><button id="btnET">Electric Terrain</button></details>
+  <div class="group"><span class="fieldLabel">Weather</span><span class="seg" id="weatherSeg" role="group" aria-label="Weather"></span></div>
+  <button id="btnTR" class="pill" data-widest="Trick Room">Trick Room</button>
+  <button id="btnET" class="pill" data-widest="Electric Terrain">Electric Terrain</button>
+  <span class="group" id="fieldTW"><button id="twA" class="pill" title="Tailwind for rows on side A (My Team)" data-widest="Tailwind A">Tailwind A</button><button id="twB" class="pill" title="Tailwind for rows on side B (Opponent)" data-widest="Tailwind B">Tailwind B</button></span>
 </div>
-<section id="compareView" aria-labelledby="compareHeading">
-  <div class="workspaceIntro"><div><span class="eyebrow">ONE MATCHUP AT A TIME</span><h2 id="compareHeading">Who moves first?</h2><p>Pick a rival. Find the Speed you need.</p></div><span class="quietPill">Level 50 · Stat Points</span></div>
+<section id="compareView" aria-label="Compare one matchup">
   <div class="compareLayout">
-    <section class="rosterPanel" aria-labelledby="rosterHeading">
-      <div class="panelHeading"><div><h3 id="rosterHeading">Find a benchmark</h3><p id="cmpCount"></p></div><label class="compactLabel">Opponent preset<select id="cmpPreset"><option value="max">Max Speed</option><option value="base">Uninvested</option><option value="min">Minimum Speed</option><option value="scarf">Choice Scarf</option><option value="custom" disabled>Custom set</option></select></label></div>
-      <label class="rosterSearch"><span aria-hidden="true">⌕</span><input id="cmpSearch" type="search" maxlength="160" placeholder="Search Pokémon…" aria-label="Search comparison roster"><kbd>/</kbd></label>
-      <div class="rosterLegend"><span>Pokémon</span><span>Speed</span><span>vs yours</span></div>
+    <section class="panel rosterPanel" aria-labelledby="rosterHeading">
+      <div class="panelHeading"><div><h2 id="rosterHeading">Opponents</h2><p id="cmpCount" class="muted"></p></div>
+        <div class="labeled"><span class="fldLabel">Assume every opponent is</span><span class="seg" id="cmpPreset" role="group" aria-label="Opponent preset"></span></div></div>
+      <label class="rosterSearch"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><input id="cmpSearch" type="search" maxlength="160" placeholder="Search Pokémon" aria-label="Search comparison roster"><kbd>/</kbd></label>
       <div id="cmpRoster" class="comparisonRoster" role="group" aria-label="Choose an opponent"></div>
-      <p class="rosterNote">Select a row to compare. Hover only highlights it.</p>
+      <div class="resizer" data-resize="cmpRoster" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize the opponent list" title="Drag to resize the list. Double-click to reset."></div>
     </section>
     <aside class="compareInspector" aria-label="Selected matchup">
-      <div id="cmpResult" class="matchResult" role="status" aria-live="polite"></div>
-      <div id="cmpMine" class="setCard"></div>
-      <div id="cmpOpponent" class="setCard"></div>
-      <div id="cmpSuggestions" class="suggestions"></div>
+      <div id="cmpResult" class="panel matchResult" role="status" aria-live="polite"></div>
+      <div class="setPair"><div id="cmpMine" class="panel setCard"></div><div id="cmpOpponent" class="panel setCard"></div></div>
+      <div id="cmpSuggestions" class="panel suggestions"></div>
     </aside>
   </div>
 </section>
 <section id="tiersView" hidden aria-label="Full Speed tiers">
-<div class="workspaceIntro"><div><span class="eyebrow">THE COMPLETE PICTURE</span><h2>Full Speed tiers</h2><p>Explore presets, tag teams, and compare several anchors.</p></div></div>
 <div id="top">
 <div id="dock"></div>
+<div class="resizer" data-resize="dock" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize the anchors section" title="Drag to resize the anchors section. Double-click to reset."></div>
 <div class="toolbar">
-  <input type="search" id="search" aria-label="Search species" maxlength="160" placeholder="Search species…  ( / )" style="width:200px">
-  <button id="btnAdd" class="sm">+ Add row</button>
-  <div class="group"><span class="lbl">Tags</span><span id="tagFilters"></span>
-    <button id="btnTagMode" class="sm ghost" title="Filter mode">any</button>
-    <button id="btnTags" class="sm">Manage tags</button></div>
-  <div class="group"><label><input type="checkbox" id="chkMegas" checked> Megas</label>
-    <label><input type="checkbox" id="chkOnlyTagged"> Only tagged</label></div>
-  <div class="group"><span class="lbl">Columns</span><span class="colchips" id="colChips"></span><button id="btnAddCol" class="sm">+</button>
-    <span class="muted" style="font-size:11px">click = sort by, eye = hide, drag = reorder, ⚙ = edit · drag a header edge to resize, double-click it to auto-fit</span></div>
+  <input type="search" id="search" aria-label="Search species" maxlength="160" placeholder="Search species ( / )">
+  <button id="btnAdd">Add row</button>
+  <div class="group"><span class="lbl">Tags</span><span id="tagFilters" class="group"></span>
+    <button id="btnTagMode" class="sm" title="Match any selected tag, or all of them">any</button>
+    <button id="btnTags" class="sm">Manage</button></div>
+  <div class="group"><label class="check"><input type="checkbox" id="chkMegas" checked> Megas</label>
+    <label class="check"><input type="checkbox" id="chkOnlyTagged"> Only tagged</label></div>
+  <div class="group"><span class="lbl" title="Click a column name to sort by it. Drag the handle to reorder. Drag a table header edge to resize; double-click it to auto-fit.">Columns</span><span class="colchips" id="colChips"></span><button id="btnAddCol" class="sm" aria-label="Add column" title="Add column">Add</button></div>
 </div>
 </div>
 <div id="guide" class="guide"></div>
-<main><div class="tableRegion" role="region" aria-label="Speed comparison table; scroll for more rows and columns" tabindex="0"><table id="tbl" aria-label="Pokémon Speed tiers"><thead></thead><tbody></tbody></table></div></main>
+<main><div class="tableRegion" id="tableRegion" role="region" aria-label="Speed comparison table; scroll for more rows and columns" tabindex="0"><table id="tbl" aria-label="Pokémon Speed tiers"><thead></thead><tbody></tbody></table></div>
+<div class="resizer" data-resize="tableRegion" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize the Speed table" title="Drag to resize the table. Double-click to reset."></div></main>
 </section>
-<details class="dataDetails"><summary>Data & calculation details</summary><footer id="foot"></footer></details>
+<details class="dataDetails"><summary>Data and calculation details</summary><footer id="foot"></footer></details>
 </div>
 <div id="modalHost"></div>
 
@@ -232,6 +79,22 @@ const ANCHOR_COLORS = ['#a78bfa', '#34d399', '#f59e0b', '#38bdf8', '#f472b6', '#
 const uid = () => Math.random().toString(36).slice(2, 9);
 const TYPE_COLORS = {normal:'#9a9a7a',fire:'#e8582d',water:'#3d8de5',electric:'#e5b800',grass:'#57b23a',ice:'#6cc9d6',fighting:'#c22e28',poison:'#a33ea1',ground:'#d9b356',flying:'#8fa1e6',psychic:'#f95587',bug:'#8fae2b',rock:'#b6a136',ghost:'#735797',dragon:'#6f35fc',dark:'#705746',steel:'#7f8fa3',fairy:'#d685ad'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ic = d => `<svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  grip: `<svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="3.5" r="1.2"/><circle cx="10" cy="3.5" r="1.2"/><circle cx="6" cy="8" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="6" cy="12.5" r="1.2"/><circle cx="10" cy="12.5" r="1.2"/></svg>`,
+  x: ic('<path d="M4 4l8 8M12 4l-8 8"/>'), plus: ic('<path d="M8 3v10M3 8h10"/>'), minus: ic('<path d="M3 8h10"/>'),
+  up: ic('<path d="M4 10l4-4 4 4"/>'), down: ic('<path d="M4 6l4 4 4-4"/>'),
+  eye: ic('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>'),
+  eyeOff: ic('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><path d="M3 13L13 3"/>'),
+  edit: ic('<path d="M2.5 5h6M12.5 5h1M2.5 11h1M7.5 11h6"/><circle cx="10.5" cy="5" r="1.7"/><circle cx="5.5" cy="11" r="1.7"/>'),
+  pin: ic('<path d="M6 2h4l-.5 4L12 8.5H4L6.5 6 6 2zM8 8.5V14"/>'),
+  copy: ic('<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>'),
+  reset: ic('<path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M3 2.5v3h3"/>'),
+  target: ic('<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>'),
+};
+const actOf = ev => ev.target.closest('[data-act]')?.dataset.act;
+const NOFIELD = { weather: null, eterrain: false, tailwind: { A: false, B: false } };
 
 // ---------- default state ----------
 function defaultColumns() {
@@ -322,7 +185,7 @@ function anchorSpecInit(row) { return Engine.merge(S.global, sortColumn().spec, 
 function anchorCalc(a) { const row = S.rows.find(r => r.id === a.rowId); return row ? Engine.compute(ENT[row.ent], Engine.merge(a.spec), S.field, AB) : null; }
 function nextColor() { const used = new Set(S.anchors.map(a => a.color)); return ANCHOR_COLORS.find(c => !used.has(c)) || ANCHOR_COLORS[S.anchors.length % ANCHOR_COLORS.length]; }
 function anchorList() { return S.anchors.map(a => ({ a, c: anchorCalc(a), row: S.rows.find(r => r.id === a.rowId) })).filter(x => x.c); }
-function targetCalc(t) { return Engine.compute(ENT[t.ent], Engine.merge(t.spec), {weather:null, eterrain:false, tailwind:{A:false,B:false}}, AB); }
+function targetCalc(t) { return Engine.compute(ENT[t.ent], Engine.merge(t.spec), NOFIELD, AB); }
 const targetAt = (rowId, colId) => S.targets.find(t => t.rowId === rowId && t.colId === colId);
 /** Snapshot a cell as a target: resolve field-dependent bits (ability/tailwind) into the spec so the value is stable. */
 function makeTarget(row, col) {
@@ -343,17 +206,15 @@ function render() {
 }
 function renderHeader() {
   const f = S.field;
-  $('weatherSeg').innerHTML = [['', 'None'], ['sun', '☀ Sun'], ['rain', '🌧 Rain'], ['sand', '🏜 Sand'], ['snow', '❄ Snow']]
-    .map(([v, l]) => `<button data-w="${v}" aria-pressed="${(f.weather || '') === v}" class="${(f.weather || '') === v ? 'on' : ''}">${l}</button>`).join('');
+  $('weatherSeg').innerHTML = [['', 'None'], ['sun', 'Sun'], ['rain', 'Rain'], ['sand', 'Sand'], ['snow', 'Snow']]
+    .map(([v, l]) => `<button data-w="${v}" aria-pressed="${(f.weather || '') === v}">${l}</button>`).join('');
   for (const [id, on] of [['btnET',f.eterrain],['btnTR',f.trickRoom],['twA',f.tailwind.A],['twB',f.tailwind.B]]) $(id).setAttribute('aria-pressed', String(on));
-  $('btnET').className = f.eterrain ? 'on' : ''; $('btnTR').className = f.trickRoom ? 'on' : '';
-  $('twA').className = f.tailwind.A ? 'on' : ''; $('twB').className = f.tailwind.B ? 'on' : '';
 }
 function renderToolbar() {
   $('tagFilters').innerHTML = S.tags.map(t => `<button type="button" aria-pressed="${S.filters.tags.includes(t.id)}" class="tagchip ${S.filters.tags.includes(t.id) ? 'on' : ''}" data-tag="${t.id}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)} <span class="muted">${S.rows.filter(r => r.tags.includes(t.id)).length}</span></button>`).join(' ');
   $('btnTagMode').textContent = S.filters.mode; $('chkMegas').checked = S.filters.megas; $('chkOnlyTagged').checked = S.filters.onlyTagged;
   if ($('search').value !== S.filters.search) $('search').value = S.filters.search;
-  $('colChips').innerHTML = S.columns.map(c => `<span class="colchip ${c.visible ? '' : 'hidden'} ${c.id === S.sortCol ? 'sort' : ''}" draggable="true" data-col="${c.id}" title="${esc(specSummary(c.spec))}"><button class="x" data-act="eye" aria-label="${c.visible ? 'Hide' : 'Show'} ${esc(c.label)} column" aria-pressed="${c.visible}">${c.visible ? '👁' : '◌'}</button><button data-act="sort">${esc(c.label)}</button><button class="x" data-act="edit" aria-label="Edit ${esc(c.label)} column">⚙</button></span>`).join('');
+  $('colChips').innerHTML = S.columns.map(c => { const n = esc(c.label); return `<span class="colchip ${c.visible ? '' : 'hidden'} ${c.id === S.sortCol ? 'sort' : ''}" data-col="${c.id}" title="${esc(specSummary(c.spec))}"><span class="grip" draggable="true" tabindex="0" role="button" data-act="grip" aria-label="Reorder ${n} column: drag, or press the left and right arrow keys" title="Drag to reorder">${ICON.grip}</span><button data-act="sort" title="Sort by ${n}">${n}</button><button class="x" data-act="eye" aria-label="${c.visible ? 'Hide' : 'Show'} ${n} column" title="${c.visible ? 'Hide' : 'Show'} column" aria-pressed="${c.visible}">${c.visible ? ICON.eye : ICON.eyeOff}</button><button class="x" data-act="edit" aria-label="Edit ${n} column" title="Edit column">${ICON.edit}</button></span>`; }).join('');
 }
 function specSummary(sp) {
   const p = [];
@@ -384,42 +245,49 @@ function renderTable() {
   const RZ = k => `<span class="rz" data-rz="${k}" title="Drag to resize · double-click to auto-fit"></span>`;
   const NC = cols.length + Math.max(1, ancs.length) + 3;
   let h = `<tr><th class="l" data-key="name"${W('name')}>Pokémon${RZ('name')}</th><th class="l" data-key="tags"${W('tags')}>Tags${RZ('tags')}</th>` + cols.map(c => `<th aria-sort="${c.id === sc.id ? (tr ? 'ascending' : 'descending') : 'none'}" data-sort="${c.id}" data-key="${c.id}"${W(c.id)} class="${c.id === sc.id ? 'sort' : ''}" title="${esc(specSummary(c.spec))} — click a cell to mark it as a target"><button class="sortButton" data-sort="${c.id}">${esc(c.label)}</button>${RZ(c.id)}</th>`).join('') +
-    ancs.map(({ a, row }) => `<th data-key="vs_${a.id}"${W('vs_' + a.id, `color:${a.color};`)} title="Relative to this anchor at the sort column">vs ${esc(ENT[row.ent].name)}${RZ('vs_' + a.id)}</th>`).join('') + (ancs.length ? '' : `<th data-key="vs" class="muted" title="Pin an anchor (◆) to compare">vs anchor</th>`) + `<th></th></tr>`;
+    ancs.map(({ a, row }) => `<th data-key="vs_${a.id}"${W('vs_' + a.id, `color:${a.color};`)} title="Relative to this anchor at the sort column">vs ${esc(ENT[row.ent].name)}${RZ('vs_' + a.id)}</th>`).join('') + (ancs.length ? '' : `<th data-key="vs" class="muted" title="Pin an anchor to compare">vs anchor</th>`) + `<th></th></tr>`;
   $('tbl').tHead.innerHTML = h;
   let out = [], band = false, lastSpeed = null, lastP = null; const pending = [...ancs];
   for (const { r, cells, key } of rows) {
     for (let i = pending.length - 1; i >= 0; i--) if (cmp(pending[i].c, key) < 0) { out.push(dividerRow(pending[i], NC)); pending.splice(i, 1); }
     if (key.speed !== lastSpeed || key.priority !== lastP) { band = !band; lastSpeed = key.speed; lastP = key.priority; }
     const e = ENT[r.ent]; const own = ancs.find(x => x.a.rowId === r.id);
-    const badges = ancs.map(({ a, c }) => { if (a.rowId === r.id) return `<td><span class="badge self" style="color:${a.color}">◆ anchor</span></td>`; const rl = Engine.relation(key, c, tr); const d = key.speed - c.speed; return `<td><span class="badge ${rl}">${rl === 'tie' ? 'speed tie' : rl === 'faster' ? 'outspeeds' : 'slower'} ${d > 0 ? '+' + d : d}</span></td>`; }).join('') + (ancs.length ? '' : '<td></td>');
+    const badges = ancs.map(({ a, c }) => { if (a.rowId === r.id) return `<td><span class="badge self" style="color:${a.color}">anchor</span></td>`; const rl = Engine.relation(key, c, tr); const d = key.speed - c.speed; return `<td><span class="badge ${rl}">${rl === 'tie' ? 'speed tie' : rl === 'faster' ? 'outspeeds' : 'slower'} ${d > 0 ? '+' + d : d}</span></td>`; }).join('') + (ancs.length ? '' : '<td></td>');
     out.push(`<tr class="${band ? 'band' : ''} ${own ? 'anchorrow' : ''}" data-row="${r.id}"${own ? ` style="--arow:${own.a.color}"` : ''}><td class="l ${S.colWidths.name ? 'clip' : ''}"${S.colWidths.name ? ` style="max-width:${S.colWidths.name}px"` : ''}>${sprite(e)}<button class="name" data-act="edit">${esc(e.name)}</button>${e.mega ? '<span class="mega">MEGA</span>' : ''}${e.types.map(t => `<span class="type" style="background:${TYPE_COLORS[t] || '#888'}">${t.slice(0, 3)}</span>`).join('')}${e.abil.length ? `<span class="muted" style="font-size:10px;margin-left:4px" title="Speed ability">${e.abil.map(a => AB[a].name).join('/')}</span>` : ''}</td>` +
       `<td class="l ${S.colWidths.tags ? 'clip' : ''}"${S.colWidths.tags ? ` style="max-width:${S.colWidths.tags}px"` : ''}>${r.tags.map(id => { const t = tagById(id); return t ? `<span class="tagchip mini" style="border-color:${t.color}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</span>` : ''; }).join(' ')}${Object.keys(r.ov).length ? `<span class="tagchip mini" style="border-color:var(--anchor)" title="${esc(specSummary(r.ov))}">custom</span>` : ''}</td>` +
-      cols.map(c => { const v = cells[c.id]; const ok = overriddenKeys(r, c); const tg = targetAt(r.id, c.id); return `<td class="cell ${c.id === sc.id ? 'sortcol' : ''} ${tg ? 'target' : ''}" data-col="${c.id}" title="${esc(v.steps.map(s => `${s.label} → ${s.value}`).join('\n'))}${ok.length ? '\n(overridden: ' + ok.join(', ') + ')' : ''}\n${tg ? 'click to remove target' : 'click to mark as target'}"><button class="cellButton" aria-label="${esc(e.name)} · ${esc(c.label)}: ${v.speed}. ${tg ? 'Remove target' : 'Set target'}" aria-pressed="${!!tg}">${tg ? '<span class="tg">🎯</span>' : ''}${v.priority ? `<span class="muted" style="font-size:10px">p${v.priority > 0 ? '+' : ''}${v.priority} </span>` : ''}${v.speed}${ok.length ? '<span class="ov">●</span>' : ''}</button></td>`; }).join('') +
-      badges + `<td class="rowactions"><button class="sm ghost" data-act="pin" aria-label="Pin ${esc(e.name)} as anchor" title="Pin as anchor">◆</button><button class="sm ghost" data-act="dup" aria-label="Duplicate ${esc(e.name)}" title="Duplicate row">⧉</button><button class="sm ghost" data-act="del" aria-label="Remove ${esc(e.name)}" title="Remove row">✕</button></td></tr>`);
+      cols.map(c => { const v = cells[c.id]; const ok = overriddenKeys(r, c); const tg = targetAt(r.id, c.id); return `<td class="cell ${c.id === sc.id ? 'sortcol' : ''} ${tg ? 'target' : ''}" data-col="${c.id}" title="${esc(v.steps.map(s => `${s.label} → ${s.value}`).join('\n'))}${ok.length ? '\n(overridden: ' + ok.join(', ') + ')' : ''}\n${tg ? 'click to remove target' : 'click to mark as target'}"><button class="cellButton" aria-label="${esc(e.name)} · ${esc(c.label)}: ${v.speed}. ${tg ? 'Remove target' : 'Set target'}" aria-pressed="${!!tg}">${tg ? `<span class="tg">${ICON.target}</span>` : ''}${v.priority ? `<span class="muted" style="font-size:10px">p${v.priority > 0 ? '+' : ''}${v.priority} </span>` : ''}${v.speed}${ok.length ? '<span class="ov">●</span>' : ''}</button></td>`; }).join('') +
+      badges + `<td class="rowactions"><button class="sm ghost icon" data-act="pin" aria-label="Pin ${esc(e.name)} as anchor" title="Pin as anchor">${ICON.pin}</button><button class="sm ghost icon" data-act="dup" aria-label="Duplicate ${esc(e.name)}" title="Duplicate row">${ICON.copy}</button><button class="sm ghost icon" data-act="del" aria-label="Remove ${esc(e.name)}" title="Remove row">${ICON.x}</button></td></tr>`);
   }
   for (const x of pending) out.push(dividerRow(x, NC));
-  $('tbl').tBodies[0].innerHTML = out.join('') || `<tr><td colspan="${NC}" class="muted">No rows match. Add rows with “+ Add row” or clear filters.</td></tr>`;
+  $('tbl').tBodies[0].innerHTML = out.join('') || `<tr><td colspan="${NC}" class="muted">No rows match. Add a row or clear the filters.</td></tr>`;
 }
 function dividerRow({ a, c, row }, ncols) { const e = ENT[row.ent]; return `<tr class="divider" style="--dcol:${a.color}"><td colspan="${ncols}">▲ moves before ${esc(e.name)} (${c.speed}${c.priority ? ', p' + c.priority : ''}) — moves after ▼</td></tr>`; }
 function sprite(e, cls = 'spr') { return e.sprite >= 0 ? `<img class="${cls}" src="${DATA.sprites[e.sprite]}" alt="" loading="lazy">` : `<span class="${cls}" style="display:inline-block"></span>`; }
 
 // ---------- dock ----------
+const UI_KEY = 'speedtiers.ui.v1';
+let UI = {}; try { UI = JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch (_) {}
+const saveUI = () => { try { localStorage.setItem(UI_KEY, JSON.stringify(UI)); } catch (_) {} };
 let hoverRowId = null;
 function renderDock() {
   const ancs = anchorList();
-  let h = `<div class="dockhead"><span class="lbl muted">ANCHORS</span><button class="sm" id="btnPinTeam" title="Pin every row tagged My Team">Pin team</button>` +
-    `<span class="lbl muted" style="margin-left:10px">TARGETS</span>` + (S.targets.length ? S.targets.map(t => { const c = targetCalc(t); return `<span class="tchip" data-target="${t.id}" title="Click to edit · ${esc(specSummary(t.spec))}"><button class="ghost sm" data-act="edit-target">🎯 ${esc(t.label)} <b>${c.speed}</b>${c.priority ? `<span class="muted">p${c.priority > 0 ? '+' : ''}${c.priority}</span>` : ''}</button><button class="ghost sm" data-act="untarget" aria-label="Remove target ${esc(t.label)}">✕</button></span>`; }).join('') : `<span class="muted">click any speed cell in the table to mark it as a value to beat</span>`) +
-    (S.targets.length > 1 ? `<button class="sm ghost" id="btnClearTargets">clear all</button>` : '') + `</div>`;
-  if (!ancs.length) h += `<div class="muted" style="font-size:12px">Pin a Pokémon (◆ on a row, or click a name → “Pin as anchor”) to compare everything against it. Each anchor gets its own card here and its own comparison column in the table; drag cards to reorder.</div>`;
-  for (const { a, c, row } of ancs) {
-    const e = ENT[row.ent]; const sp = Engine.merge(a.spec);
-    h += `<div class="acard" draggable="true" data-anchor="${a.id}" style="border-left-color:${a.color}">
-      <div class="ahead"><span class="grip" title="Drag to reorder">⋮⋮</span>${sprite(e)}<span class="aname">${esc(e.name)}</span><b class="big" style="color:${a.color}" title="${esc(c.steps.map(s => `${s.label} → ${s.value}`).join('\n'))}">${c.speed}</b>
-        ${a.collapsed ? `<span class="muted" style="font-size:12px">${esc(specSummary(a.spec))}</span>` : specControls(sp, false, e)}
-        <button class="sm ghost" data-act="collapse" title="${a.collapsed ? 'Expand controls' : 'Collapse controls'}">${a.collapsed ? '▸ edit' : '▾'}</button>
-        <button class="sm ghost" data-act="up" aria-label="Move ${esc(e.name)} anchor up" ${S.anchors[0].id === a.id ? 'disabled' : ''}>↑</button><button class="sm ghost" data-act="down" aria-label="Move ${esc(e.name)} anchor down" ${S.anchors.at(-1).id === a.id ? 'disabled' : ''}>↓</button><button class="sm ghost" data-act="unpin" aria-label="Unpin ${esc(e.name)}">✕</button></div>
-      <div class="tline" data-tline></div><div class="hov" data-hov tabindex="0" role="region" aria-label="Comparison for ${esc(e.name)}"></div></div>`;
+  const hidden = !!UI.dockCollapsed; $('dock').classList.toggle('collapsed', hidden);
+  let h = `<div class="dockhead"><button class="sm ghost" id="btnDockToggle" aria-expanded="${!hidden}" title="${hidden ? 'Show' : 'Hide'} the anchor cards">${hidden ? ICON.down : ICON.up}Anchors${ancs.length ? ` <span class="muted">${ancs.length}</span>` : ''}</button><button class="sm" id="btnPinTeam" title="Pin every row tagged My Team">Pin team</button>${ancs.length > 1 ? `<button class="sm" id="btnSortAnchors" title="Reorder the anchors by who moves first: first on the left, last on the right. Ties are alphabetical.">Sort by turn order</button>` : ''}` +
+    `<span class="lbl" style="margin-left:10px">Targets</span>` + (S.targets.length ? S.targets.map(t => { const c = targetCalc(t); return `<span class="tchip" data-target="${t.id}" title="Edit target · ${esc(specSummary(t.spec))}"><button class="sm" data-act="edit-target">${ICON.target}${esc(t.label)} <b>${c.speed}</b>${c.priority ? `<span class="muted">p${c.priority > 0 ? '+' : ''}${c.priority}</span>` : ''}</button><button class="sm icon" data-act="untarget" aria-label="Remove target ${esc(t.label)}">${ICON.x}</button></span>`; }).join('') : `<span class="muted">Click a Speed cell in the table to mark it as a value to beat.</span>`) +
+    (S.targets.length > 1 ? `<button class="sm ghost" id="btnClearTargets">Clear all</button>` : '') + `</div>`;
+  if (!ancs.length && !hidden) h += `<div class="muted" style="font-size:12px">Pin a Pokémon with the pin button on its row to compare everything against it. Each anchor gets a card here and its own comparison column in the table.</div>`;
+  if (hidden) h += `<div class="dockhead">${ancs.map(({ a, c, row }) => `<span class="achip" style="border-left-color:${a.color}">${esc(ENT[row.ent].name)} <b data-tone="${speedTone(c)}">${c.speed}</b></span>`).join('')}</div>`;
+  else if (ancs.length) h += `<div class="acards">`;
+  if (!hidden) for (const { a, c, row } of ancs) {
+    const e = ENT[row.ent]; const sp = Engine.merge(a.spec); const n = esc(e.name);
+    h += `<div class="acard" data-anchor="${a.id}" style="border-left-color:${a.color}">
+      <div class="ahead"><div class="aident"><span class="grip" draggable="true" tabindex="0" role="button" data-act="grip" aria-label="Reorder ${n}: drag, or press the left and right arrow keys" title="Drag to reorder">${ICON.grip}</span>${sprite(e)}<span class="aname">${n}</span></div>
+        <div class="acardTools"><button class="sm ghost icon" data-act="reset" aria-label="Reset ${n} to its row settings" title="Reset this Pokémon: undo the changes made on this card">${ICON.reset}</button><button class="sm ghost${a.collapsed ? '' : ' icon'}" data-act="collapse" aria-expanded="${!a.collapsed}" ${a.collapsed ? '' : 'aria-label="Collapse controls" title="Collapse controls"'}>${a.collapsed ? 'Edit' : ICON.up}</button>
+        <button class="sm ghost icon" data-act="up" aria-label="Move ${n} anchor left" title="Move left" ${S.anchors[0].id === a.id ? 'disabled' : ''}>←</button><button class="sm ghost icon" data-act="down" aria-label="Move ${n} anchor right" title="Move right" ${S.anchors.at(-1).id === a.id ? 'disabled' : ''}>→</button><button class="sm ghost icon" data-act="unpin" aria-label="Unpin ${n}" title="Unpin">${ICON.x}</button></div></div>
+      ${a.collapsed ? `<div class="asummary"><b class="big" data-speedval data-tone="${speedTone(c)}" title="${esc(stepsTitle(c))}">${c.speed}</b><span class="muted">${esc(specSummary(a.spec))}</span></div>` : specControls(sp, false, e, { calc: c })}
+      <div class="tline" data-tline></div><div class="hov" data-hov tabindex="0" role="region" aria-label="Comparison for ${n}"></div></div>`;
   }
+  if (ancs.length && !hidden) h += `</div>`;
   $('dock').innerHTML = h; renderStatuses(); renderSolve(); syncTop();
 }
 /** Per-anchor line: summary counts + status vs every target (with the minimal fix to beat it by 1). */
@@ -433,35 +301,144 @@ function renderStatuses() {
       const tc = targetCalc(tg); const rl = Engine.relation(c, tc, tr); const d = c.speed - tc.speed;
       let st = rl === 'faster' ? `<b style="color:var(--faster)">✓ beats</b> (${d > 0 ? '+' + d : d})` : rl === 'tie' ? `<b style="color:var(--tie)">= tie</b>` : `<b style="color:var(--slower)">✗ ${d}</b>`;
       if (rl !== 'faster') { const sol = Engine.solve(e, Engine.merge(a.spec), S.field, AB, tc, tr); st += ` → ${sol.map(x => `<b>${esc(x.label)}</b>`).join(' · ')}`; }
-      h += `<span class="tst">🎯 ${esc(tg.label)} ${tc.speed}: ${st}</span>`;
+      h += `<span class="tst">${esc(tg.label)} ${tc.speed}: ${st}</span>`;
     }
     el.innerHTML = h;
   }
 }
 function syncTop() { const h = $('top').offsetHeight; document.documentElement.style.setProperty('--topH', h + 'px'); }
 new ResizeObserver(syncTop).observe(document.getElementById('top'));
-function specControls(sp, partial, e) { // partial=true adds "inherit" options; returns HTML with data-k controls
-  const opt = (k, vals, cur) => `<select data-k="${k}">${partial ? `<option value="__inh" ${cur == null ? 'selected' : ''}>(inherit)</option>` : ''}${vals.map(([v, l]) => `<option value="${v}" ${cur != null && String(cur) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-  const abilNames = e ? e.abil.map(a => AB[a].name).join('/') : '';
-  return `<label class="ctl">SP <span><input type="range" aria-label="Speed Stat Points slider" min="0" max="32" data-k="sp" value="${sp.sp ?? 0}" ${partial && sp.sp == null ? 'disabled' : ''} style="width:110px;vertical-align:middle"> <input type="number" aria-label="Speed Stat Points" min="0" max="32" data-k="sp" value="${sp.sp ?? ''}" placeholder="${partial ? 'inh' : ''}" style="width:52px"></span></label>
-  <label class="ctl">Alignment ${opt('align', [[1, '+Spe (×1.1)'], [0, 'neutral'], [-1, '−Spe (×0.9)']], sp.align)}</label>
-  <label class="ctl">Stage ${opt('stage', [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].map(v => [v, v > 0 ? '+' + v : String(v)]), sp.stage)}</label>
-  <label class="ctl">Item ${opt('item', e?.mega ? [['none', 'Mega Stone (required)']] : Object.keys(Engine.ITEMS).map(k => [k, Engine.ITEM_LABEL[k]]), e?.mega ? 'none' : sp.item)}</label>
-  <label class="ctl">Ability${abilNames ? ` <span class="muted">(${esc(abilNames)})</span>` : ''} ${opt('abil', [['auto', 'auto (field/status)'], ['on', 'active (first available)'], ['off', 'off'], ...(e ? e.abil : Object.keys(AB)).map(a => [a, AB[a].name + ' (active)'])], sp.abil)}</label>
-  <label class="ctl">Tailwind ${opt('tailwind', [[false, 'no'], [true, 'yes']], sp.tailwind)}</label>
-  <label class="ctl">Paralyzed ${opt('para', [[false, 'no'], [true, 'yes']], sp.para)}</label>
-  <label class="ctl">Priority ${opt('priority', [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map(v => [v, v > 0 ? '+' + v : String(v)]), sp.priority)}</label>
-  <label class="ctl">Side ${opt('side', [['', '—'], ['A', 'A'], ['B', 'B']], sp.side ?? (partial ? null : ''))}</label>`;
+// ---------- set controls: cycle pills, toggle pills, arrow steppers ----------
+// Every control lives in a .fld[data-k] wrapper that carries its value in data-val (data-unset = inherit).
+const RANGE = { sp: [0, 32], stage: [-6, 6], priority: [-7, 5] };
+const fmtStep = (k, v) => k === 'sp' ? String(v) : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const stepsTitle = c => c.steps.map(s => `${s.label} → ${s.value}`).join('\n');
+// 'up'/'down' when stage, ability, item, Tailwind or paralysis moved the Speed away from the stat itself (SP and alignment).
+const speedTone = c => c.speed > c.steps[0].value ? 'up' : c.speed < c.steps[0].value ? 'down' : '';
+function paintSpeed(el, c) { el.textContent = c.speed; el.title = stepsTitle(c); el.dataset.tone = speedTone(c); }
+// A cycle pill shows only the current choice; each click flips to the next one.
+const CYCLES = {
+  align: [[0, 'Neutral'], [1, 'Speed ▲'], [-1, 'Speed ▼']],
+  item: [['none', 'No item'], ['scarf', 'Scarf'], ['ironball', 'Iron Ball']],
+  side: [[null, 'No side'], ['A', 'Side A'], ['B', 'Side B']],
+  abil: [['auto', 'auto'], ['on', 'on'], ['off', 'off']],
+};
+const FLD_NAME = { align: 'Alignment', item: 'Item', side: 'Side', abil: 'Ability', tailwind: 'Tailwind', para: 'Paralysis' };
+function pillText(k, name, partial, v) {
+  if (v === undefined) return `${name}: inherit`;
+  if (k === 'tailwind' || k === 'para') return partial ? `${name}: ${v ? 'on' : 'off'}` : name;
+  const label = (CYCLES[k].find(o => o[0] === v) || CYCLES[k][0])[1];
+  return k === 'abil' ? `${name}: ${label}` : label;
 }
-function readControl(el) { // returns [key, value|undefined(inherit)]
-  const k = el.dataset.k; let v = el.value;
-  if (v === '__inh' || (el.type === 'number' && v === '')) return [k, undefined];
-  if (k === 'sp' || k === 'stage' || k === 'align' || k === 'priority') v = Number(v);
-  else if (k === 'tailwind' || k === 'para') v = v === 'true';
-  else if (k === 'side') v = v || null;
-  if (k === 'sp') v = Engine.clampSp(v);
-  return [k, v];
+/** Colour cue for a non-default value: 'up'/'down' = moves earlier/later, 'a'/'b' = side, 'alt' = changed but neither. */
+function fldTone(k, v) {
+  if (v == null) return '';
+  if (k === 'align' || k === 'stage' || k === 'priority') return v > 0 ? 'up' : v < 0 ? 'down' : '';
+  if (k === 'item') return v === 'scarf' ? 'up' : v === 'ironball' ? 'down' : '';
+  if (k === 'tailwind') return v ? 'up' : '';
+  if (k === 'para') return v ? 'down' : '';
+  if (k === 'abil') return v === 'auto' ? '' : v === 'off' ? 'alt' : 'up';
+  if (k === 'side') return v === 'A' ? 'a' : v === 'B' ? 'b' : '';
+  return '';
 }
+function fldHTML(k, body, cur, partial, name = FLD_NAME[k]) {
+  const unset = partial && cur == null; const val = cur == null ? '' : String(cur);
+  return `<span class="fld" data-k="${k}" data-val="${esc(val)}" data-name="${esc(name)}" data-tone="${fldTone(k, unset ? undefined : cur)}"${partial ? ' data-partial' : ''}${unset ? ' data-unset' : ''}>${body(unset ? undefined : cur, unset, name)}</span>`;
+}
+// data-widest lists every label a pill can show; CSS reserves the widest one so pills never change size.
+const widest = (k, name, partial, values) => ` data-widest="${(partial ? [undefined, ...values] : values).map(v => esc(pillText(k, name, partial, v))).join('&#10;')}"`;
+const cycleBody = (k, partial) => (v, unset, name) => `<button type="button" class="pill" data-cycle title="${esc(name)}: click to switch"${widest(k, name, partial, CYCLES[k].map(o => o[0]).filter(x => !(partial && x === null)))}>${esc(pillText(k, name, partial, v))}</button>`;
+const toggleBody = (k, partial) => (v, unset, name) => `<button type="button" class="pill" data-toggle aria-pressed="${v === true}"${widest(k, name, partial, [true, false])}>${esc(pillText(k, name, partial, v))}</button>`;
+const stepBody = (k, label, name, partial) => (v, unset) => {
+  const [lo, hi] = RANGE[k]; const off = d => !unset && (v + d < lo || v + d > hi) ? ' aria-disabled="true"' : '';
+  return `<span class="stepper"><button type="button" data-step="-1" aria-label="Decrease ${name}"${off(-1)}>${ICON.down}</button><span class="stepLbl">${label}</span>${k === 'sp' ? `<input type="number" min="0" max="32" aria-label="Speed Stat Points" value="${unset ? '' : v}" placeholder="—">` : `<output>${unset ? '—' : fmtStep(k, v)}</output>`}<button type="button" data-step="1" aria-label="Increase ${name}"${off(1)}>${ICON.up}</button></span>${partial ? `<button type="button" class="fldClear" data-clear aria-label="Clear ${name}" title="Clear: use the inherited value">${ICON.x}</button>` : ''}`;
+};
+/** The Speed stat with its own buttons: Min, one step down, value (+ typed SP), one step up, Max. */
+function speedBlock(c, sp) {
+  return `<div class="speedBlock" role="group" aria-label="Speed"><button type="button" data-speed="min" title="Click: 0 SP, alignment unchanged. Double-click: lowest possible Speed (0 SP and Speed ▼ alignment).">Min</button><button type="button" data-speed="down" aria-label="Lower Speed one step" title="Lower Speed one step">${ICON.minus}</button><div class="spdVal"><b data-speedval data-tone="${speedTone(c)}" title="${esc(stepsTitle(c))}">${c.speed}</b><label class="fld spFld" data-k="sp" data-val="${sp.sp}">SP <input type="number" min="0" max="32" value="${sp.sp}" aria-label="Speed Stat Points"></label></div><button type="button" data-speed="up" aria-label="Raise Speed one step" title="Raise Speed one step">${ICON.plus}</button><button type="button" data-speed="max" title="Click: 32 SP, alignment unchanged. Double-click: highest possible Speed (32 SP and Speed ▲ alignment).">Max</button></div>`;
+}
+/** Speed buttons: a click sends its action; a double-click on Min or Max sends minAll/maxAll (alignment included). */
+function wireSpeed(root, apply) {
+  root.addEventListener('click', ev => { const b = ev.target.closest('[data-speed]'); if (b && root.contains(b)) apply(b.dataset.speed, b); });
+  root.addEventListener('dblclick', ev => { const b = ev.target.closest('[data-speed=min],[data-speed=max]'); if (b && root.contains(b)) apply(b.dataset.speed + 'All', b); });
+}
+/** Spec change for a Speed button. Steps move to the next SP that changes the final Speed, using the fewest SP for it. */
+function speedPatch(e, spec, act, field) {
+  if (act === 'min') return { sp: 0 };
+  if (act === 'max') return { sp: 32 };
+  if (act === 'minAll') return { sp: 0, align: -1 };
+  if (act === 'maxAll') return { sp: 32, align: 1 };
+  const d = act === 'up' ? 1 : -1; const at = sp => Engine.compute(e, { ...spec, sp }, field, AB).speed; const cur = at(spec.sp);
+  let sp = spec.sp + d; if (sp < 0 || sp > 32) return null;
+  while (sp > 0 && sp < 32 && at(sp) === cur) sp += d;
+  if (d < 0) while (sp > 0 && at(sp - 1) === at(sp)) sp--;
+  return { sp };
+}
+function specControls(sp, partial, e, opts = {}) { // partial=true: unset fields inherit; opts.calc adds the Speed block
+  const cycle = (k, cur = sp[k], name) => fldHTML(k, cycleBody(k, partial), cur, partial, name);
+  const parts = {
+    align: () => cycle('align'),
+    stage: () => fldHTML('stage', stepBody('stage', 'Stage', 'Speed stage', partial), sp.stage, partial),
+    item: () => e?.mega ? `<span class="fld" data-k="item" data-val="none"${partial ? ' data-unset' : ''}><span class="pill static" title="Mega forms must hold their Mega Stone">Mega Stone</span></span>` : cycle('item'),
+    tailwind: () => fldHTML('tailwind', toggleBody('tailwind', partial), sp.tailwind, partial),
+    para: () => fldHTML('para', toggleBody('para', partial), sp.para, partial),
+    priority: () => fldHTML('priority', stepBody('priority', 'Priority', 'move priority', partial), sp.priority, partial),
+    side: () => partial ? cycle('side', sp.side || null) : fldHTML('side', cycleBody('side', false), sp.side || 'none', false).replace('data-val="none"', 'data-val=""'),
+    abil: () => {
+      if (e && !e.abil.length) return '';
+      let cur = sp.abil;
+      if (e && e.abil.length === 1) return cycle('abil', cur === e.abil[0] ? 'on' : cur, AB[e.abil[0]].name);
+      if (e && cur === 'on') cur = e.abil[0];
+      const options = [['auto', 'Ability: auto'], ...(e ? [] : [['on', 'Ability: active']]), ['off', 'Ability: off'], ...(e ? e.abil : Object.keys(AB)).map(a => [a, AB[a].name + ' active'])];
+      return fldHTML('abil', (v, unset) => `<select aria-label="Speed ability">${partial ? `<option value="__inh"${unset ? ' selected' : ''}>Ability: inherit</option>` : ''}${options.map(([o, l]) => `<option value="${o}"${!unset && o === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`, cur, partial);
+    },
+  };
+  const speed = !partial && opts.calc ? speedBlock(opts.calc, sp) : fldHTML('sp', stepBody('sp', 'SP', 'Speed Stat Points', partial), sp.sp, partial, 'SP');
+  return speed + `<div class="specRow">${(opts.keys || ['align', 'item', 'stage', 'priority', 'tailwind', 'para', 'side', 'abil']).map(k => parts[k]()).join('')}</div>`;
+}
+function fldValue(f) { // undefined = inherit
+  if (f.hasAttribute('data-unset')) return undefined; const k = f.dataset.k, s = f.dataset.val;
+  if (k in RANGE || k === 'align') return Number(s);
+  if (k === 'tailwind' || k === 'para') return s === 'true';
+  if (k === 'side') return s || null;
+  return s;
+}
+function setFld(f, v) { // update one field in place so focus and the rest of the controls are untouched
+  const unset = v === undefined, k = f.dataset.k, s = unset || v === null ? '' : String(v);
+  f.toggleAttribute('data-unset', unset); f.dataset.val = s; if (f.dataset.name !== undefined) f.dataset.tone = fldTone(k, v);
+  const pill = f.querySelector('button.pill'); if (pill) { pill.textContent = pillText(k, f.dataset.name, f.hasAttribute('data-partial'), v); if (pill.dataset.toggle !== undefined) pill.setAttribute('aria-pressed', String(v === true)); }
+  const out = f.querySelector('output'); if (out) out.textContent = unset ? '—' : fmtStep(k, v);
+  const num = f.querySelector('input[type=number]'); if (num && num.value !== s) num.value = s;
+  const sel = f.querySelector('select'); if (sel) sel.value = unset ? '__inh' : s;
+  if (RANGE[k]) f.querySelectorAll('[data-step]').forEach(b => { const n = v + Number(b.dataset.step); b.toggleAttribute('aria-disabled', !unset && (n < RANGE[k][0] || n > RANGE[k][1])); if (b.hasAttribute('aria-disabled')) b.setAttribute('aria-disabled', 'true'); });
+}
+const syncFlds = (root, patch) => { for (const k in patch) root.querySelectorAll(`.fld[data-k="${k}"]`).forEach(f => setFld(f, patch[k])); };
+/** One delegated listener pair per container; onChange(key, value|undefined, field). */
+function wireSpec(root, onChange) {
+  const apply = (f, v) => { setFld(f, v); onChange(f.dataset.k, v, f); };
+  root.addEventListener('click', ev => {
+    const b = ev.target.closest('button'), f = b?.closest('.fld'); if (!f || !root.contains(f)) return;
+    const k = f.dataset.k, cur = fldValue(f); let v;
+    if (b.dataset.clear !== undefined) v = undefined;
+    else if (b.dataset.cycle !== undefined) { // full: value → next value; partial: inherit is one more stop in the loop
+      const partial = f.hasAttribute('data-partial'), vals = CYCLES[k].map(o => o[0]).filter(x => !(partial && x === null));
+      const seq = partial ? [undefined, ...vals] : vals; v = seq[(seq.indexOf(cur) + 1) % seq.length];
+    }
+    else if (b.dataset.toggle !== undefined) v = !f.hasAttribute('data-partial') ? !cur : cur === undefined ? true : cur ? false : undefined;
+    else if (b.dataset.step) v = Math.max(RANGE[k][0], Math.min(RANGE[k][1], (cur ?? 0) + Number(b.dataset.step)));
+    else return;
+    if (v !== cur) apply(f, v);
+  });
+  root.addEventListener('input', ev => {
+    const el = ev.target, f = el.closest('.fld'); if (!f || !root.contains(f)) return;
+    if (el.tagName === 'SELECT') return apply(f, el.value === '__inh' ? undefined : el.value);
+    if (el.type !== 'number') return;
+    if (el.value === '') { if (f.querySelector('[data-clear]')) apply(f, undefined); return; }
+    const n = Number(el.value); if (!Number.isInteger(n)) return;
+    apply(f, Math.max(RANGE.sp[0], Math.min(RANGE.sp[1], n)));
+  });
+}
+function partialFromControls(root) { const o = {}; root.querySelectorAll('.fld').forEach(f => { const v = fldValue(f); if (v !== undefined && v !== null) o[f.dataset.k] = v; }); return o; }
 function renderSolve() {
   const trow = hoverRowId && S.rows.find(r => r.id === hoverRowId); const sc = sortColumn(); const tr = S.field.trickRoom;
   for (const { a, c, row } of anchorList()) {
@@ -475,13 +452,16 @@ function renderSolve() {
 }
 function targetEditor(tid) {
   const t = S.targets.find(x => x.id === tid); if (!t) return; const e = ENT[t.ent];
-  modal(`<h2><span>🎯 Target: ${sprite(e)}${esc(e.name)}</span><button class="sm" data-close>✕</button></h2>
-    <div class="frow"><label class="ctl">Label <input type="text" id="tLabel" maxlength="300" value="${esc(t.label)}" style="width:320px"></label><span class="big" id="tBig">${targetCalc(t).speed}</span></div>
-    <div class="frow" id="tCtl">${specControls(Engine.merge(t.spec), false, e)}</div>
-    <div class="muted" style="font-size:12px">Targets are snapshots: the ability/Tailwind state was resolved when you clicked the cell, so this value does not change with the field bar. Edit it here if you want a different assumption.</div>
+  modal(`<h2><span>Target: ${sprite(e)}${esc(e.name)}</span><button data-close>✕</button></h2>
+    <div class="frow"><label class="ctl">Label <input type="text" id="tLabel" maxlength="300" value="${esc(t.label)}" style="width:320px"></label></div>
+    <div class="frow" id="tCtl">${specControls(Engine.merge(t.spec), false, e, { calc: targetCalc(t) })}</div>
+    <div class="muted" style="font-size:12px">Targets are snapshots: the ability and Tailwind state was resolved when you clicked the cell, so this value does not change with the field bar. Edit it here if you want a different assumption.</div>
     <div class="frow" style="margin-top:12px"><button class="on" data-close>Done</button><button class="danger" id="tDel">Remove target</button></div>`,
-    m => { wireSpRange(m); m.querySelector('#tLabel').oninput = ev => { t.label = ev.target.value; save(); renderDock(); };
-      m.querySelector('#tCtl').addEventListener('input', () => { const o = partialFromControls(m.querySelector('#tCtl')); t.spec = { ...Engine.merge(t.spec), ...o }; save(); m.querySelector('#tBig').textContent = targetCalc(t).speed; renderDock(); renderTable(); });
+    m => { const ctl = m.querySelector('#tCtl');
+      const changed = () => { save(); paintSpeed(ctl.querySelector('[data-speedval]'), targetCalc(t)); renderDock(); renderTable(); };
+      m.querySelector('#tLabel').oninput = ev => { t.label = ev.target.value; save(); renderDock(); };
+      wireSpec(ctl, (k, v) => { t.spec = { ...Engine.merge(t.spec), [k]: v }; changed(); });
+      wireSpeed(ctl, act => { const patch = speedPatch(e, Engine.merge(t.spec), act, NOFIELD); if (!patch) return; t.spec = { ...Engine.merge(t.spec), ...patch }; syncFlds(ctl, patch); changed(); });
       m.querySelector('#tDel').onclick = () => { S.targets = S.targets.filter(x => x.id !== t.id); closeModal(); commit(); }; });
 }
 
@@ -494,7 +474,7 @@ function modal(html, onMount) {
   host.innerHTML = `<dialog class="modal" aria-labelledby="modalTitle">${html}</dialog>`;
   const dialog = host.querySelector('dialog');
   const heading = dialog.querySelector('h2'); if (heading) heading.id = 'modalTitle';
-  dialog.querySelectorAll('[data-close]').forEach(b => { b.onclick = closeModal; b.setAttribute('aria-label', 'Close dialog'); });
+  dialog.querySelectorAll('[data-close]').forEach(b => { b.onclick = closeModal; if (b.textContent.trim() === '✕') { b.innerHTML = ICON.x; b.className = 'icon ghost'; b.setAttribute('aria-label', 'Close dialog'); } });
   dialog.addEventListener('cancel', ev => { ev.preventDefault(); closeModal(); });
   dialog.addEventListener('click', ev => { if (ev.target === dialog) { const r = dialog.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) closeModal(); } });
   dialog.showModal();
@@ -506,23 +486,19 @@ function closeModal() {
   const el = opener?.element?.isConnected ? opener.element : opener?.key ? document.querySelector(opener.key) : $('search');
   el?.focus({preventScroll:true});
 }
-function partialFromControls(root) { const o = {}; root.querySelectorAll('[data-k]').forEach(el => { if (el.type === 'range') return; const [k, v] = readControl(el); if (v !== undefined) o[k] = v; }); return o; }
-function wireSpRange(root) { root.querySelectorAll('input[type=range][data-k=sp]').forEach(r => { const n = r.parentElement.querySelector('input[type=number]'); r.oninput = () => { n.value = r.value; n.dispatchEvent(new Event('input', { bubbles: true })); }; n.addEventListener('input', () => { if (n.value !== '') { r.value = n.value; r.disabled = false; } else r.disabled = true; }); }); }
-
 function rowEditor(rowId) {
   const r = S.rows.find(x => x.id === rowId); if (!r) return; const e = ENT[r.ent];
   const cols = S.columns.filter(c => c.visible);
-  modal(`<h2><span>${sprite(e)}${esc(e.name)} <span class="muted">base ${e.spe} · ${esc(e.allAbil.join(' / '))}</span></span><button class="sm" data-close>✕</button></h2>
+  modal(`<h2><span>${sprite(e)}${esc(e.name)} <span class="muted">base ${e.spe} · ${esc(e.allAbil.join(' / '))}</span></span><button data-close>✕</button></h2>
     <h3>Tags</h3><div class="frow">${S.tags.map(t => `<label class="tagchip" style="border-color:${t.color}"><input type="checkbox" data-tag="${t.id}" ${r.tags.includes(t.id) ? 'checked' : ''}><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</label>`).join('')}</div>
     <h3>Overrides <span class="muted" style="text-transform:none">(row facts — win over tags and column presets)</span></h3><div class="frow" id="ovCtl">${specControls(r.ov, true, e)}</div>
     <div class="frow"><button class="sm" id="ovClear">Clear overrides</button></div>
     <h3>Breakdown</h3><div id="bd"></div>
-    <div class="frow" style="margin-top:12px"><button id="rePin">◆ Pin as anchor</button><button id="reDup">⧉ Duplicate row</button><button class="danger" id="reDel">Remove row</button></div>`,
+    <div class="frow" style="margin-top:12px"><button id="rePin">Pin as anchor</button><button id="reDup">Duplicate row</button><button class="danger" id="reDel">Remove row</button></div>`,
     m => {
-      wireSpRange(m);
       const refresh = () => { $('bd').innerHTML = cols.map(c => { const v = calc(r, c); return `<div><b>${esc(c.label)}</b>: ${v.speed}<ul class="steps">${v.steps.map(s => `<li>${esc(s.label)} → <b>${s.value}</b></li>`).join('')}</ul></div>`; }).join(''); };
       m.querySelectorAll('input[data-tag]').forEach(cb => cb.onchange = () => { r.tags = S.tags.filter(t => m.querySelector(`input[data-tag="${t.id}"]`).checked).map(t => t.id); commit(); refresh(); });
-      m.querySelector('#ovCtl').addEventListener('input', () => { r.ov = partialFromControls(m.querySelector('#ovCtl')); commit(); refresh(); });
+      wireSpec(m.querySelector('#ovCtl'), () => { r.ov = partialFromControls(m.querySelector('#ovCtl')); commit(); refresh(); });
       m.querySelector('#ovClear').onclick = () => { r.ov = {}; commit(); rowEditor(rowId); };
       m.querySelector('#rePin').onclick = () => { pin(rowId); closeModal(); };
       m.querySelector('#reDup').onclick = () => { dupRow(rowId); closeModal(); };
@@ -533,16 +509,16 @@ function rowEditor(rowId) {
 function colEditor(colId) {
   if (!colId && S.columns.length >= 32) { notify('You can keep up to 32 columns.'); return; }
   const isNew = !colId; const c = isNew ? { id: uid(), label: 'Custom', spec: { sp: 32, align: 1 }, visible: true } : S.columns.find(x => x.id === colId);
-  modal(`<h2><span>${isNew ? 'New column' : 'Edit column'}</span><button class="sm" data-close>✕</button></h2>
+  modal(`<h2><span>${isNew ? 'New column' : 'Edit column'}</span><button data-close>✕</button></h2>
     <div class="frow"><label class="ctl">Label <input type="text" id="cLabel" maxlength="160" value="${esc(c.label)}"></label></div>
-    <h3>Preset spec <span class="muted" style="text-transform:none">(inherit = leave to global/tag/row)</span></h3><div class="frow" id="cCtl">${specControls(c.spec, true, null)}</div>
+    <h3>Preset spec <span class="muted" style="text-transform:none">(unset fields are left to the global, tag, and row settings)</span></h3><div class="frow" id="cCtl">${specControls(c.spec, true, null)}</div>
     <div class="frow" style="margin-top:12px"><button class="on" id="cSave">Save</button>${isNew ? '' : '<button id="cLeft">Move left</button><button id="cRight">Move right</button><button class="danger" id="cDel">Delete column</button>'}</div>`,
-    m => { wireSpRange(m); m.querySelector('#cSave').onclick = () => { c.label = m.querySelector('#cLabel').value || 'Column'; c.spec = partialFromControls(m.querySelector('#cCtl')); if (isNew) S.columns.push(c); closeModal(); commit(); };
+    m => { wireSpec(m.querySelector('#cCtl'), () => {}); m.querySelector('#cSave').onclick = () => { c.label = m.querySelector('#cLabel').value || 'Column'; c.spec = partialFromControls(m.querySelector('#cCtl')); if (isNew) S.columns.push(c); closeModal(); commit(); };
       if (!isNew) for (const [button, delta] of [['cLeft',-1],['cRight',1]]) { const b = m.querySelector('#' + button); const i = S.columns.indexOf(c); b.disabled = i + delta < 0 || i + delta >= S.columns.length; b.onclick = () => { S.columns.splice(i,1); S.columns.splice(i+delta,0,c); commit(); colEditor(c.id); }; }
       const d = m.querySelector('#cDel'); if (d) d.disabled = S.columns.length === 1; if (d) d.onclick = () => { S.columns = S.columns.filter(x => x.id !== c.id); if (S.sortCol === c.id) S.sortCol = S.columns.find(x => x.visible)?.id || S.columns[0]?.id; if (!S.columns.some(x => x.visible)) S.columns[0].visible = true; closeModal(); commit(); }; });
 }
 function tagManager() {
-  modal(`<h2><span>Tags</span><button class="sm" data-close>✕</button></h2>
+  modal(`<h2><span>Tags</span><button data-close>✕</button></h2>
     <div class="muted" style="font-size:12px">Tags carry defaults (e.g. Scarfer → Choice Scarf; Trick Room → 0 SP, −Spe; My Team → side A so “Tailwind Side A” applies). Click a tag to edit its defaults.</div>
     <div id="tagList"></div>
     <div class="frow" style="margin-top:10px"><input type="text" id="newTag" aria-label="New tag name" maxlength="160" placeholder="New tag name"><input type="color" id="newColor" aria-label="New tag color" value="#22c55e"><button id="addTag">Add tag</button></div>`,
@@ -559,14 +535,14 @@ function tagManager() {
 }
 function tagDefaults(tagId) {
   const t = tagById(tagId);
-  modal(`<h2><span>Defaults for <span class="tagchip" style="border-color:${t.color}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</span></span><button class="sm" data-close>✕</button></h2>
+  modal(`<h2><span>Defaults for <span class="tagchip" style="border-color:${t.color}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</span></span><button data-close>✕</button></h2>
     <div class="frow" id="tCtl">${specControls(t.defaults, true, null)}</div>
     <div class="frow" style="margin-top:12px"><button class="on" id="tSave">Save</button><button data-close>Back</button></div>`,
-    m => { wireSpRange(m); m.querySelector('#tSave').onclick = () => { t.defaults = partialFromControls(m.querySelector('#tCtl')); commit(); tagManager(); }; });
+    m => { wireSpec(m.querySelector('#tCtl'), () => {}); m.querySelector('#tSave').onclick = () => { t.defaults = partialFromControls(m.querySelector('#tCtl')); commit(); tagManager(); }; });
 }
 function addRowPicker() {
   if (S.rows.length >= 2000) { notify('You can keep up to 2,000 rows.'); return; }
-  modal(`<h2><span>Add row</span><button class="sm" data-close>✕</button></h2>
+  modal(`<h2><span>Add row</span><button data-close>✕</button></h2>
     <input type="search" id="pick" aria-label="Search species to add" placeholder="Type a name…" style="width:100%;margin-bottom:8px" autofocus><div class="list" id="pickList"></div>`,
     m => { const inp = m.querySelector('#pick'); const list = () => { const q = inp.value.trim().toLowerCase(); const items = DATA.entities.filter(e => !q || e.name.toLowerCase().includes(q)).slice(0, 60);
         m.querySelector('#pickList').innerHTML = items.map(e => `<button class="it" data-ent="${e.id}">${sprite(e)}<span>${esc(e.name)}</span><span class="muted">base ${e.spe}</span>${S.rows.some(r => r.ent === e.id) ? '<span class="muted" style="margin-left:auto;font-size:11px">in list</span>' : ''}</button>`).join('');
@@ -574,14 +550,15 @@ function addRowPicker() {
       inp.oninput = list; list(); inp.focus(); });
 }
 function helpModal() {
-  modal(`<h2><span>How this works</span><button class="sm" data-close>✕</button></h2>
+  modal(`<h2><span>How this works</span><button data-close>✕</button></h2>
   <p><b>Formula (Champions, Level 50, perfect IVs):</b> Speed = ⌊(Base + 20 + SP) × Alignment⌋, SP 0–32 (≤66 total across stats), Alignment ×1.1 (Hasty/Jolly/Naive/Timid), ×1.0, or ×0.9. Then stage → ability → item → Tailwind → paralysis, flooring after each step. Trick Room reverses order within a priority bracket.</p>
   <p><b>Columns</b> are preset “what-if” specs (Min, Base, Max, Scarf…). Click a header or chip to make it the <b>sort column</b>; the anchor comparison uses that column. Add your own (e.g. Max in Rain = ability active).</p>
   <p><b>Tags</b> describe rows (your team, opponents, scarfers…) and can carry defaults. <b>Overrides</b> on a single row are facts about that specific set. Precedence: global → column → tags (in order) → row override. A <span style="color:var(--anchor)">●</span> marks cells where a tag/override changed the column’s own preset.</p>
-  <p><b>Anchors</b>: pin any rows (◆). Each anchor gets a stacked card in the dock (drag ⋮⋮ to reorder, ▾ to collapse), its own colored <i>vs</i> column in the table, and a colored divider showing where it sits. Edit an anchor's set live. Hover a row to see what each anchor needs to beat it.</p>
-  <p><b>Targets</b>: click any speed cell (e.g. Swampert-Mega × Min while Rain is on) to mark it 🎯 as a value to beat. The cell's ability/Tailwind state is snapshotted so the target does not move when you change the field bar; click the chip to edit or relabel it. Every anchor card then shows ✓/✗ against every target and the minimal change (SP, +Spe alignment, Scarf, stage, Tailwind) that beats it by at least 1 point.</p>
+  <p><b>Anchors</b>: pin any row with its pin button. Each anchor gets its own column card in the dock, side by side (drag its handle to reorder), its own colored <i>vs</i> column in the table, and a colored divider showing where it sits. Edit an anchor's set live. Hover a row to see what each anchor needs to beat it.</p>
+  <p><b>Targets</b>: click any speed cell (e.g. Swampert-Mega × Min while Rain is on) to mark it as a value to beat. The cell's ability/Tailwind state is snapshotted so the target does not move when you change the field bar; click the chip to edit or relabel it. Every anchor card then shows its result against every target and the minimal change (SP, +Spe alignment, Scarf, stage, Tailwind) that beats it by at least 1 point.</p>
   <p><b>Field bar</b>: weather / Electric Terrain auto-activate speed abilities (Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer) for rows whose ability mode is “auto”. Tailwind Side A/B applies to rows whose tag/override sets that side (My Team = A, Opponent = B).</p>
-  <p><b>Columns widths</b> default to fit their content (nothing wraps or gets cut off). Drag a header's right edge to resize; double-click the edge to auto-fit again. Widths are saved.</p>
+  <p><b>Columns widths</b> default to fit their content (nothing wraps or gets cut off). Drag a header's right edge to resize; double-click the edge to auto-fit again. Widths are saved. Drag the bar under a list or the anchors section to change its height (anchor columns stretch to fill it); double-click the bar to reset it. The Anchors button hides the cards and keeps a one-line summary.</p>
+  <p><b>Set controls:</b> Alignment, item, side and ability are single pills: each click flips to the next choice. Tailwind and Paralysis pills are on when highlighted. The Speed number turns green when a stage, ability, item or Tailwind raises it above the stat itself, and red when something lowers it. Click Min or Max to set 0 or 32 SP and keep the alignment; double-click to also set the alignment, giving the lowest or highest possible Speed. Pills and steppers turn green when their value speeds the Pokémon up and red when it slows it down; Side A and B have their own colours. The reset button on a card undoes that Pokémon's changes: an anchor returns to its row's set at the sort column, your Compare Pokémon to a plain Max Speed set, and the opponent to the selected preset. Sort by turn order arranges the anchors with the first to move on the left. The − and + buttons beside the Speed move it one step at a time, spending the fewest SP. Type an exact SP value under the number.</p>
   <p><b>Setups and sharing:</b> use Setups to save named teams and comparisons in this browser. Share link captures the current comparison; opening a link previews it before replacing your working setup. Export/Import provides a JSON backup.</p>
   <p><b>Abilities:</b> auto considers available Speed abilities and the field or paralysis; choose a specific active ability or off for your actual set. Quick Feet ignores the paralysis penalty. Unburden must be activated manually after item loss. Stage-based abilities use the Stage control.</p>
   <p><b>Limits:</b> this compares Speed and move priority. Quick Claw, Stall and other within-bracket ordering effects are not modeled. Mega forms require their Mega Stone; other item multipliers do not apply.</p>
@@ -614,7 +591,7 @@ function renderGuide() {
   host.style.display = '';
   const pinned = S.anchors.length > 0, targeted = S.targets.length > 0;
   host.innerHTML = `<div style="flex:1"><b>Build your first comparison</b><div class="stepsline">
-    <span class="${pinned ? 'done' : ''}">${pinned ? '✓' : '1.'} Search for your Pokémon and press ◆ to pin it.</span>
+    <span class="${pinned ? 'done' : ''}">${pinned ? '✓' : '1.'} Search for your Pokémon and press its pin button.</span>
     <span class="${targeted ? 'done' : ''}">${targeted ? '✓' : '2.'} Select a rival’s Speed value to set a target.</span>
     <span>3. Adjust your anchor’s SP, alignment, or field to see what moves first.</span></div>
     ${pinned && targeted ? '<p class="done">Your comparison is ready. Each anchor card now shows the changes needed to beat your targets.</p>' : ''}</div>
@@ -739,24 +716,29 @@ $('btnTagMode').onclick = () => { S.filters.mode = S.filters.mode === 'any' ? 'a
 $('chkMegas').onchange = ev => { S.filters.megas = ev.target.checked; commit(); };
 $('chkOnlyTagged').onchange = ev => { S.filters.onlyTagged = ev.target.checked; commit(); };
 $('tagFilters').addEventListener('click', ev => { const c = ev.target.closest('[data-tag]'); if (!c) return; const id = c.dataset.tag; S.filters.tags = S.filters.tags.includes(id) ? S.filters.tags.filter(x => x !== id) : [...S.filters.tags, id]; commit(); });
-$('colChips').addEventListener('click', ev => { const chip = ev.target.closest('.colchip'); if (!chip) return; const id = chip.dataset.col; const act = ev.target.dataset.act; const c = S.columns.find(x => x.id === id);
+function moveItem(list, id, delta) { const i = list.findIndex(x => x.id === id), to = i + delta; if (i < 0 || to < 0 || to >= list.length) return false; const [x] = list.splice(i, 1); list.splice(to, 0, x); return true; }
+/** Reordering starts only from a .grip handle; the whole item is shown as the drag image. */
+function startDrag(ev, item) { ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', ''); ev.dataTransfer.setDragImage(item, 10, 10); } catch (_) {} }
+$('colChips').addEventListener('click', ev => { const chip = ev.target.closest('.colchip'); const act = actOf(ev); if (!chip || !act || act === 'grip') return; const id = chip.dataset.col; const c = S.columns.find(x => x.id === id);
   if (act === 'eye') { if (c.visible && S.columns.filter(x => x.visible).length === 1) { notify('Keep at least one comparison column visible.'); return; } c.visible = !c.visible; if (!c.visible && S.sortCol === id) S.sortCol = S.columns.find(x => x.visible)?.id || id; }
   else if (act === 'edit') return colEditor(id); else { c.visible = true; S.sortCol = id; }
   commit(); });
+$('colChips').addEventListener('keydown', ev => { const grip = ev.target.closest('.grip'); if (!grip || !['ArrowLeft', 'ArrowRight'].includes(ev.key)) return; ev.preventDefault(); if (moveItem(S.columns, grip.closest('.colchip').dataset.col, ev.key === 'ArrowLeft' ? -1 : 1)) commit(); });
 let dragId = null;
-$('colChips').addEventListener('dragstart', ev => { const chip = ev.target.closest('.colchip'); if (chip) { dragId = chip.dataset.col; ev.dataTransfer.effectAllowed = 'move'; } });
-$('colChips').addEventListener('dragover', ev => { const chip = ev.target.closest('.colchip'); if (chip) { ev.preventDefault(); chip.classList.add('dragover'); } });
+$('colChips').addEventListener('dragstart', ev => { const grip = ev.target.closest('.grip'); if (!grip) { ev.preventDefault(); return; } const chip = grip.closest('.colchip'); dragId = chip.dataset.col; startDrag(ev, chip); });
+$('colChips').addEventListener('dragover', ev => { const chip = ev.target.closest('.colchip'); if (chip && dragId) { ev.preventDefault(); chip.classList.add('dragover'); } });
 $('colChips').addEventListener('dragleave', ev => { const chip = ev.target.closest('.colchip'); if (chip) chip.classList.remove('dragover'); });
-$('colChips').addEventListener('drop', ev => { const chip = ev.target.closest('.colchip'); if (!chip || !dragId) return; ev.preventDefault(); const from = S.columns.findIndex(c => c.id === dragId), to = S.columns.findIndex(c => c.id === chip.dataset.col); if (from < 0 || to < 0 || from === to) return; const [c] = S.columns.splice(from, 1); S.columns.splice(to, 0, c); dragId = null; commit(); });
+$('colChips').addEventListener('drop', ev => { const chip = ev.target.closest('.colchip'); if (!chip || !dragId) return; ev.preventDefault(); const from = S.columns.findIndex(c => c.id === dragId), to = S.columns.findIndex(c => c.id === chip.dataset.col); dragId = null; if (from < 0 || to < 0 || from === to) return; const [c] = S.columns.splice(from, 1); S.columns.splice(to, 0, c); commit(); });
+$('colChips').addEventListener('dragend', () => { dragId = null; $('colChips').querySelectorAll('.dragover').forEach(x => x.classList.remove('dragover')); });
 let rzState = null;
-$('tbl').addEventListener('mousedown', ev => { const rz = ev.target.closest('.rz'); if (!rz) return; ev.preventDefault(); ev.stopPropagation(); const th = rz.parentElement; rzState = { key: rz.dataset.rz, startX: ev.clientX, startW: th.getBoundingClientRect().width, th }; rz.classList.add('active'); document.body.classList.add('resizing'); });
+$('tbl').addEventListener('mousedown', ev => { const rz = ev.target.closest('.rz'); if (!rz) return; ev.preventDefault(); ev.stopPropagation(); const th = rz.parentElement; rzState = { key: rz.dataset.rz, startX: ev.clientX, startW: th.getBoundingClientRect().width, th }; rz.classList.add('active'); document.body.classList.add('resizing', 'cols'); });
 document.addEventListener('mousemove', ev => { if (!rzState) return; const w = Math.min(2000, Math.max(40, Math.round(rzState.startW + ev.clientX - rzState.startX))); rzState.th.style.width = rzState.th.style.minWidth = rzState.th.style.maxWidth = w + 'px'; rzState.w = w; });
-document.addEventListener('mouseup', () => { if (!rzState) return; if (rzState.w) S.colWidths[rzState.key] = rzState.w; document.body.classList.remove('resizing'); rzState = null; commit(); });
+document.addEventListener('mouseup', () => { if (!rzState) return; if (rzState.w) S.colWidths[rzState.key] = rzState.w; document.body.classList.remove('resizing', 'cols'); rzState = null; commit(); });
 $('tbl').addEventListener('dblclick', ev => { const rz = ev.target.closest('.rz'); if (!rz) return; ev.preventDefault(); delete S.colWidths[rz.dataset.rz]; commit(); });
 $('tbl').addEventListener('click', ev => {
   if (ev.target.closest('.rz')) return;
   const th = ev.target.closest('th[data-sort]'); if (th) { S.sortCol = th.dataset.sort; commit(); return; }
-  const tr = ev.target.closest('tr[data-row]'); if (!tr) return; const id = tr.dataset.row; const act = ev.target.dataset.act;
+  const tr = ev.target.closest('tr[data-row]'); if (!tr) return; const id = tr.dataset.row; const act = actOf(ev);
   const cell = ev.target.closest('td.cell'); if (cell) { toggleTarget(id, cell.dataset.col); return; }
   if (act === 'pin') pin(id); else if (act === 'dup') dupRow(id); else if (act === 'del') delRow(id); else if (act === 'edit' || ev.target.closest('td.l')) rowEditor(id);
 });
@@ -767,29 +749,61 @@ function compareRow(ev) {
 }
 $('tbl').addEventListener('mouseover', compareRow);
 $('tbl').addEventListener('focusin', compareRow);
+function anchorEdited(card, a) { // live: update numbers without rebuilding the controls
+  save(); paintSpeed(card.querySelector('[data-speedval]'), anchorCalc(a));
+  renderTable(); renderStatuses(); renderSolve();
+}
 $('dock').addEventListener('click', ev => {
-  if (ev.target.id === 'btnPinTeam') { S.rows.filter(r => r.tags.includes('team')).forEach(r => { if (S.anchors.length < 32 && !S.anchors.some(a => a.rowId === r.id)) S.anchors.push({ id: uid(), rowId: r.id, spec: anchorSpecInit(r), color: nextColor(), collapsed: false }); }); commit(); return; }
-  if (ev.target.id === 'btnClearTargets') { S.targets = []; commit(); return; }
-  const tch = ev.target.closest('.tchip'); if (tch) { if (ev.target.dataset.act === 'untarget') { S.targets = S.targets.filter(t => t.id !== tch.dataset.target); commit(); } else targetEditor(tch.dataset.target); return; }
+  const btn = ev.target.closest('button');
+  if (btn?.id === 'btnPinTeam') { S.rows.filter(r => r.tags.includes('team')).forEach(r => { if (S.anchors.length < 32 && !S.anchors.some(a => a.rowId === r.id)) S.anchors.push({ id: uid(), rowId: r.id, spec: anchorSpecInit(r), color: nextColor(), collapsed: false }); }); commit(); return; }
+  if (btn?.id === 'btnClearTargets') { S.targets = []; commit(); return; }
+  if (btn?.id === 'btnSortAnchors') { // first to move on the left; priority and Trick Room count; ties are alphabetical
+    const cmp = Engine.comparator(S.field.trickRoom);
+    S.anchors = anchorList().sort((x, y) => cmp(x.c, y.c) || ENT[x.row.ent].name.localeCompare(ENT[y.row.ent].name)).map(x => x.a); commit(); return;
+  }
+  if (btn?.id === 'btnDockToggle') { UI.dockCollapsed = !UI.dockCollapsed; saveUI(); renderDock(); $('btnDockToggle').focus(); return; }
+  const act = actOf(ev);
+  const tch = ev.target.closest('.tchip'); if (tch) { if (act === 'untarget') { S.targets = S.targets.filter(t => t.id !== tch.dataset.target); commit(); } else targetEditor(tch.dataset.target); return; }
   const card = ev.target.closest('.acard'); if (!card) return; const a = S.anchors.find(x => x.id === card.dataset.anchor); if (!a) return;
-  const act = ev.target.dataset.act;
+  if (ev.target.closest('[data-speed]')) return; // handled by wireSpeed below
   if (act === 'unpin') { S.anchors = S.anchors.filter(x => x.id !== a.id); commit(); }
+  else if (act === 'reset') { const row = S.rows.find(r => r.id === a.rowId); if (row) { a.spec = anchorSpecInit(row); commit(); } } // back to the row's own set at the sort column
   else if (act === 'collapse') { a.collapsed = !a.collapsed; commit(); }
-  else if (act === 'up' || act === 'down') { const i = S.anchors.indexOf(a), to = i + (act === 'up' ? -1 : 1); if (to >= 0 && to < S.anchors.length) { S.anchors.splice(i,1); S.anchors.splice(to,0,a); commit(); } }
+  else if (act === 'up' || act === 'down') { if (moveItem(S.anchors, a.id, act === 'up' ? -1 : 1)) commit(); }
 });
-$('dock').addEventListener('input', ev => { const card = ev.target.closest('.acard'); if (!card || !ev.target.dataset.k) return; const a = S.anchors.find(x => x.id === card.dataset.anchor); if (!a) return;
-  if (ev.target.type === 'range') { const n = card.querySelector('input[type=number][data-k=sp]'); n.value = ev.target.value; }
-  const [k, v] = readControl(ev.target.type === 'range' ? card.querySelector('input[type=number][data-k=sp]') : ev.target); if (v !== undefined) a.spec[k] = v;
-  if (ev.target.type === 'number') { const r = card.querySelector('input[type=range][data-k=sp]'); r.value = a.spec.sp; }
-  save(); // live: update numbers without rebuilding controls (keeps slider focus)
-  const c = anchorCalc(a); const big = card.querySelector('.big'); big.textContent = c.speed; big.title = c.steps.map(s => `${s.label} → ${s.value}`).join('\n');
-  renderTable(); renderStatuses(); renderSolve(); });
+wireSpeed($('dock'), (act, b) => {
+  const card = b.closest('.acard'), a = card && S.anchors.find(x => x.id === card.dataset.anchor), row = a && S.rows.find(r => r.id === a.rowId); if (!row) return;
+  const patch = speedPatch(ENT[row.ent], Engine.merge(a.spec), act, S.field); if (!patch) return;
+  Object.assign(a.spec, patch); syncFlds(card, patch); anchorEdited(card, a);
+});
+wireSpec($('dock'), (k, v, f) => { const card = f.closest('.acard'), a = card && S.anchors.find(x => x.id === card.dataset.anchor); if (!a) return; a.spec[k] = v; anchorEdited(card, a); });
+$('dock').addEventListener('keydown', ev => { const grip = ev.target.closest('.grip'); if (!grip || !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(ev.key)) return; ev.preventDefault(); if (moveItem(S.anchors, grip.closest('.acard').dataset.anchor, ev.key === 'ArrowUp' || ev.key === 'ArrowLeft' ? -1 : 1)) commit(); });
 let dragAnchor = null;
-$('dock').addEventListener('dragstart', ev => { const card = ev.target.closest('.acard'); if (!card) return; if (ev.target.closest('input,select,button')) { ev.preventDefault(); return; } dragAnchor = card.dataset.anchor; ev.dataTransfer.effectAllowed = 'move'; });
+$('dock').addEventListener('dragstart', ev => { const grip = ev.target.closest('.grip'); if (!grip) { ev.preventDefault(); return; } const card = grip.closest('.acard'); dragAnchor = card.dataset.anchor; startDrag(ev, card); });
 $('dock').addEventListener('dragover', ev => { const card = ev.target.closest('.acard'); if (card && dragAnchor) { ev.preventDefault(); card.classList.add('dragover'); } });
 $('dock').addEventListener('dragleave', ev => { const card = ev.target.closest('.acard'); if (card) card.classList.remove('dragover'); });
 $('dock').addEventListener('drop', ev => { const card = ev.target.closest('.acard'); if (!card || !dragAnchor) return; ev.preventDefault(); const from = S.anchors.findIndex(a => a.id === dragAnchor), to = S.anchors.findIndex(a => a.id === card.dataset.anchor); dragAnchor = null; if (from < 0 || to < 0 || from === to) return; const [a] = S.anchors.splice(from, 1); S.anchors.splice(to, 0, a); commit(); });
 $('dock').addEventListener('dragend', () => { dragAnchor = null; $('dock').querySelectorAll('.dragover').forEach(x => x.classList.remove('dragover')); });
+
+// ---------- resizable sections (a per-browser layout preference, kept out of the shared setup) ----------
+function setSize(id, px, persist) {
+  if (px == null) delete UI[id]; else UI[id] = Math.round(Math.max(120, Math.min(4000, px)));
+  $(id).style.height = Number.isFinite(UI[id]) ? UI[id] + 'px' : ''; if (id === 'dock') $(id).style.maxHeight = Number.isFinite(UI[id]) ? 'none' : '';
+  if (persist) saveUI();
+}
+document.querySelectorAll('.resizer').forEach(bar => {
+  const id = bar.dataset.resize; if (UI[id] != null) setSize(id, Number(UI[id]) || null, false);
+  bar.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); const startY = ev.clientY, startH = $(id).getBoundingClientRect().height;
+    try { bar.setPointerCapture(ev.pointerId); } catch (_) {}
+    bar.classList.add('active'); document.body.classList.add('resizing', 'rows');
+    const move = e => setSize(id, startH + e.clientY - startY, false);
+    const up = () => { for (const [n, fn] of [['pointermove', move], ['pointerup', up], ['pointercancel', up]]) bar.removeEventListener(n, fn); bar.classList.remove('active'); document.body.classList.remove('resizing', 'rows'); setSize(id, UI[id], true); };
+    bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+  });
+  bar.addEventListener('dblclick', () => setSize(id, null, true));
+  bar.addEventListener('keydown', ev => { if (!['ArrowUp', 'ArrowDown'].includes(ev.key)) return; ev.preventDefault(); setSize(id, $(id).getBoundingClientRect().height + (ev.key === 'ArrowDown' ? 24 : -24), true); });
+});
 document.addEventListener('keydown', ev => { if (ev.key === '?' && !/input|select|textarea/i.test(document.activeElement.tagName)) { ev.preventDefault(); helpModal(); } if (ev.key === '/' && !/input|select|textarea/i.test(document.activeElement.tagName)) { ev.preventDefault(); $(S.compare.view === 'compare' ? 'cmpSearch' : 'search').focus(); } if (ev.key === 'Escape' && $('modalHost').firstElementChild) { ev.preventDefault(); closeModal(); } });
 
 /*__COMPARE_JS__*/

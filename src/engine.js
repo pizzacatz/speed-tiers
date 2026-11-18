@@ -67,7 +67,7 @@ const Engine = (() => {
     const aFirst = trickRoom ? a.speed < b.speed : a.speed > b.speed;
     return aFirst ? 'faster' : 'slower';
   }
-  /** Reverse-solve: minimal tweaks for `entity` (spec) to strictly beat `target` speed. */
+  /** Reverse-solve: minimal tweaks for `entity` (spec) to strictly beat `target` speed. Each tweak carries the spec `patch` that applies it. */
   function solve(entity, spec, field, ABILITIES, target, trickRoom) {
     const targetPriority = typeof target === 'object' ? target.priority : 0;
     if (spec.priority > targetPriority) return [{ label: 'already moves first (higher priority)', ok: true }];
@@ -78,16 +78,16 @@ const Engine = (() => {
     const cur = compute(entity, spec, field, ABILITIES).speed;
     if (beats(cur)) return [{ label: 'already outspeeds', ok: true }];
     if (!trickRoom) {
-      for (let sp = spec.sp + 1; sp <= 32; sp++) { const s = compute(entity, { ...spec, sp }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `SP ≥ ${sp} (${s})` }); break; } }
-      if (spec.align < 1) for (let sp = 0; sp <= 32; sp++) { const s = compute(entity, { ...spec, sp, align: 1 }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `+Spe alignment, SP ≥ ${sp} (${s})` }); break; } }
-      if (!entity.mega && spec.item !== 'scarf') { const s = compute(entity, { ...spec, item: 'scarf' }, field, ABILITIES).speed; if (beats(s)) out.push({ label: `Choice Scarf (${s})` }); }
-      for (let st = spec.stage + 1; st <= 6; st++) { const s = compute(entity, { ...spec, stage: st }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `Stage ${st > 0 ? '+' : ''}${st} (${s})` }); break; } }
-      if (!tailwindOn(spec, field)) { const s = compute(entity, { ...spec, tailwind: true }, field, ABILITIES).speed; if (beats(s)) out.push({ label: `Tailwind (${s})` }); }
+      for (let sp = spec.sp + 1; sp <= 32; sp++) { const s = compute(entity, { ...spec, sp }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `SP ≥ ${sp} (${s})`, patch: { sp } }); break; } }
+      if (spec.align < 1) for (let sp = 0; sp <= 32; sp++) { const s = compute(entity, { ...spec, sp, align: 1 }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `+Spe alignment, SP ≥ ${sp} (${s})`, patch: { sp, align: 1 } }); break; } }
+      if (!entity.mega && spec.item !== 'scarf') { const s = compute(entity, { ...spec, item: 'scarf' }, field, ABILITIES).speed; if (beats(s)) out.push({ label: `Choice Scarf (${s})`, patch: { item: 'scarf' } }); }
+      for (let st = spec.stage + 1; st <= 6; st++) { const s = compute(entity, { ...spec, stage: st }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `Stage ${st > 0 ? '+' : ''}${st} (${s})`, patch: { stage: st } }); break; } }
+      if (!tailwindOn(spec, field)) { const s = compute(entity, { ...spec, tailwind: true }, field, ABILITIES).speed; if (beats(s)) out.push({ label: `Tailwind (${s})`, patch: { tailwind: true } }); }
     } else {
-      for (let sp = spec.sp - 1; sp >= 0; sp--) { const s = compute(entity, { ...spec, sp }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `SP ≤ ${sp} (${s})` }); break; } }
-      if (spec.align > -1) for (let sp = 32; sp >= 0; sp--) { const s = compute(entity, { ...spec, sp, align: -1 }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `−Spe alignment, SP ≤ ${sp} (${s})` }); break; } }
-      if (!entity.mega && spec.item !== 'ironball') { const s = compute(entity, { ...spec, item: 'ironball' }, field, ABILITIES).speed; if (beats(s)) out.push({ label: `Iron Ball (${s})` }); }
-      for (let st = spec.stage - 1; st >= -6; st--) { const s = compute(entity, { ...spec, stage: st }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `Stage ${st} (${s})` }); break; } }
+      for (let sp = spec.sp - 1; sp >= 0; sp--) { const s = compute(entity, { ...spec, sp }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `SP ≤ ${sp} (${s})`, patch: { sp } }); break; } }
+      if (spec.align > -1) for (let sp = 32; sp >= 0; sp--) { const s = compute(entity, { ...spec, sp, align: -1 }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `−Spe alignment, SP ≤ ${sp} (${s})`, patch: { sp, align: -1 } }); break; } }
+      if (!entity.mega && spec.item !== 'ironball') { const s = compute(entity, { ...spec, item: 'ironball' }, field, ABILITIES).speed; if (beats(s)) out.push({ label: `Iron Ball (${s})`, patch: { item: 'ironball' } }); }
+      for (let st = spec.stage - 1; st >= -6; st--) { const s = compute(entity, { ...spec, stage: st }, field, ABILITIES).speed; if (beats(s)) { out.push({ label: `Stage ${st} (${s})`, patch: { stage: st } }); break; } }
     }
     if (!out.length) out.push({ label: 'cannot outspeed with speed tweaks alone (needs priority)' });
     return out;

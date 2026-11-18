@@ -8,7 +8,8 @@ The GitHub Pages workflow continues to publish only pushes to `master`.
 
 1. The app opens in **Compare** with a complete example: Garchomp against Lucario-Mega-Z at maximum Speed.
 2. Choose **your Pokémon** by clicking its name. Set Speed SP, alignment, and held item directly;
-   stage, move priority, ability, and paralysis are under **More set options**.
+   stage, move priority, Tailwind, paralysis and ability are all on the card. The Speed number has its own
+   Min, step down, step up and Max buttons. Suggested changes are buttons that apply to your set.
 3. Search the roster and select an opponent. Hover only highlights; it never changes the comparison.
    The selected opponent stays in the panel as you browse.
 4. Read the move-order result and alternative changes needed to move first. Weather and each side's
@@ -31,7 +32,7 @@ No image requests, fonts, framework, or runtime dependencies have been added.
 
 ## Implementation and checks
 
-`src/compare.css` and `src/compare.js` are inlined by `build.py`. The existing engine is unchanged.
+`src/app.css` and `src/compare.js` are inlined by `build.py`. `Engine.solve` results also carry the spec `patch` that applies them.
 `StateModel` validates the optional `compare` state, including species IDs and Speed parameters, for
 local storage, imports, named setups and share links. Current state remains version 2 so older exports
 continue to load. The old published app will ignore the new Compare settings until this branch is merged.
