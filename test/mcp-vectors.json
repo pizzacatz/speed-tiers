@@ -1,6 +1,6 @@
 {
-  "dataRevision": "b69c0ab9992b61c7",
-  "source": "champions-logic MCP speed_order and ability_info",
+  "dataRevision": "8a16dc39f1fcd619",
+  "source": "champions-logic MCP speed_order",
   "cases": [
     {
       "name": "Z Mega speed tie in Trick Room",
@@ -41,9 +41,12 @@
             "Stat Alignment Timid (×1.1)"
           ]
         },
+        "partial": false,
         "assumptions": [
-          "Choice Scarf is derived from the held `item` (or the `scarf` flag); Tailwind, paralysis, and weather-speed abilities are taken from the provided flags.",
-          "Speed modifiers apply in order: stage -> speed_mult(ability) -> Choice Scarf -> Tailwind -> paralysis, flooring after each.",
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
           "Equal final Speed is reported as a tie (the engine breaks it randomly)."
         ],
         "unmodeled_effects": [],
@@ -65,10 +68,10 @@
       },
       "b": {
         "species": "garchomp",
-        "priority": 1,
         "sp": {
           "spe": 0
-        }
+        },
+        "priority": 1
       },
       "field": {
         "trick_room": true
@@ -93,9 +96,12 @@
           ],
           "b": []
         },
+        "partial": false,
         "assumptions": [
-          "Choice Scarf is derived from the held `item` (or the `scarf` flag); Tailwind, paralysis, and weather-speed abilities are taken from the provided flags.",
-          "Speed modifiers apply in order: stage -> speed_mult(ability) -> Choice Scarf -> Tailwind -> paralysis, flooring after each.",
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
           "Equal final Speed is reported as a tie (the engine breaks it randomly)."
         ],
         "unmodeled_effects": [],
@@ -103,7 +109,7 @@
       }
     },
     {
-      "name": "New Mega Salamence",
+      "name": "Mega Salamence",
       "a": {
         "species": "salamencemega",
         "sp": {
@@ -139,9 +145,12 @@
             "Stat Alignment Brave (×0.9)"
           ]
         },
+        "partial": false,
         "assumptions": [
-          "Choice Scarf is derived from the held `item` (or the `scarf` flag); Tailwind, paralysis, and weather-speed abilities are taken from the provided flags.",
-          "Speed modifiers apply in order: stage -> speed_mult(ability) -> Choice Scarf -> Tailwind -> paralysis, flooring after each.",
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
           "Equal final Speed is reported as a tie (the engine breaks it randomly)."
         ],
         "unmodeled_effects": [],
@@ -149,7 +158,7 @@
       }
     },
     {
-      "name": "Rain speed multiplier floors after a negative stage",
+      "name": "Swift Swim in rain after a negative stage",
       "a": {
         "species": "basculegion",
         "sp": {
@@ -157,7 +166,7 @@
         },
         "alignment": "Jolly",
         "stage": -1,
-        "speed_mult": 2
+        "ability": "swift-swim"
       },
       "b": {
         "species": "baxcaliburmega",
@@ -166,7 +175,9 @@
         },
         "alignment": "Jolly"
       },
-      "field": {},
+      "field": {
+        "weather": "rain"
+      },
       "expected": {
         "first": "a",
         "a_speed": 190,
@@ -181,16 +192,19 @@
           "a": [
             "Stat Alignment Jolly (×1.1)",
             "Speed stage -1",
-            "speed_mult ×2"
+            "swift-swim ×2 (rain)"
           ],
           "b": [
             "Mega (Baxcalibur-Mega)",
             "Stat Alignment Jolly (×1.1)"
           ]
         },
+        "partial": false,
         "assumptions": [
-          "Choice Scarf is derived from the held `item` (or the `scarf` flag); Tailwind, paralysis, and weather-speed abilities are taken from the provided flags.",
-          "Speed modifiers apply in order: stage -> speed_mult(ability) -> Choice Scarf -> Tailwind -> paralysis, flooring after each.",
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
           "Equal final Speed is reported as a tie (the engine breaks it randomly)."
         ],
         "unmodeled_effects": [],
@@ -198,14 +212,15 @@
       }
     },
     {
-      "name": "Quick Feet ignores paralysis (ability_info ruling; pass multiplier without penalty)",
+      "name": "Quick Feet ignores paralysis",
       "a": {
         "species": "jolteon",
         "sp": {
           "spe": 32
         },
         "alignment": "Timid",
-        "speed_mult": 1.5
+        "ability": "quick-feet",
+        "paralyzed": true
       },
       "b": {
         "species": "garchompmegaz",
@@ -215,10 +230,6 @@
         "alignment": "Jolly"
       },
       "field": {},
-      "appA": {
-        "abil": "quick-feet",
-        "para": true
-      },
       "expected": {
         "first": "a",
         "a_speed": 300,
@@ -232,16 +243,19 @@
         "applied": {
           "a": [
             "Stat Alignment Timid (×1.1)",
-            "speed_mult ×1.5"
+            "quick-feet ×1.5 (paralysis)"
           ],
           "b": [
             "Mega (Garchomp-Mega-Z)",
             "Stat Alignment Jolly (×1.1)"
           ]
         },
+        "partial": false,
         "assumptions": [
-          "Choice Scarf is derived from the held `item` (or the `scarf` flag); Tailwind, paralysis, and weather-speed abilities are taken from the provided flags.",
-          "Speed modifiers apply in order: stage -> speed_mult(ability) -> Choice Scarf -> Tailwind -> paralysis, flooring after each.",
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
           "Equal final Speed is reported as a tie (the engine breaks it randomly)."
         ],
         "unmodeled_effects": [],
@@ -285,9 +299,266 @@
             "Stat Alignment Timid (×1.1)"
           ]
         },
+        "partial": false,
         "assumptions": [
-          "Choice Scarf is derived from the held `item` (or the `scarf` flag); Tailwind, paralysis, and weather-speed abilities are taken from the provided flags.",
-          "Speed modifiers apply in order: stage -> speed_mult(ability) -> Choice Scarf -> Tailwind -> paralysis, flooring after each.",
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
+          "Equal final Speed is reported as a tie (the engine breaks it randomly)."
+        ],
+        "unmodeled_effects": [],
+        "notes": []
+      }
+    },
+    {
+      "name": "Slow Start halves Regigigas; Regieleki is the new fastest",
+      "a": {
+        "species": "regigigas",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Jolly",
+        "ability": "slow-start"
+      },
+      "b": {
+        "species": "regieleki",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Timid"
+      },
+      "field": {},
+      "expected": {
+        "first": "b",
+        "a_speed": 83,
+        "b_speed": 277,
+        "decided_by": "speed",
+        "priority": {
+          "a": 0,
+          "b": 0
+        },
+        "trick_room": false,
+        "applied": {
+          "a": [
+            "Stat Alignment Jolly (×1.1)",
+            "slow-start ×0.5 (first 5 turns; pass slow_start_active:false after)"
+          ],
+          "b": [
+            "Stat Alignment Timid (×1.1)"
+          ]
+        },
+        "partial": false,
+        "assumptions": [
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
+          "Equal final Speed is reported as a tie (the engine breaks it randomly)."
+        ],
+        "unmodeled_effects": [],
+        "notes": []
+      }
+    },
+    {
+      "name": "Regigigas after Slow Start ends",
+      "a": {
+        "species": "regigigas",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Jolly",
+        "ability": "slow-start",
+        "slow_start_active": false
+      },
+      "b": {
+        "species": "heatranmega",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Timid"
+      },
+      "field": {},
+      "expected": {
+        "first": "a",
+        "a_speed": 167,
+        "b_speed": 130,
+        "decided_by": "speed",
+        "priority": {
+          "a": 0,
+          "b": 0
+        },
+        "trick_room": false,
+        "applied": {
+          "a": [
+            "Stat Alignment Jolly (×1.1)"
+          ],
+          "b": [
+            "Mega (Heatran-Mega)",
+            "Stat Alignment Timid (×1.1)"
+          ]
+        },
+        "partial": false,
+        "assumptions": [
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
+          "Equal final Speed is reported as a tie (the engine breaks it randomly)."
+        ],
+        "unmodeled_effects": [],
+        "notes": []
+      }
+    },
+    {
+      "name": "Scarf plus paralysis is chained, not floored twice",
+      "a": {
+        "species": "flygon",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Jolly",
+        "scarf": true,
+        "paralyzed": true
+      },
+      "b": {
+        "species": "tatsugiricurlymega",
+        "sp": {
+          "spe": 0
+        }
+      },
+      "field": {},
+      "expected": {
+        "first": "a",
+        "a_speed": 125,
+        "b_speed": 112,
+        "decided_by": "speed",
+        "priority": {
+          "a": 0,
+          "b": 0
+        },
+        "trick_room": false,
+        "applied": {
+          "a": [
+            "Stat Alignment Jolly (×1.1)",
+            "Choice Scarf ×1.5",
+            "paralysis ×0.5"
+          ],
+          "b": [
+            "Mega (Tatsugiri-Curly-Mega)"
+          ]
+        },
+        "partial": false,
+        "assumptions": [
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
+          "Equal final Speed is reported as a tie (the engine breaks it randomly)."
+        ],
+        "unmodeled_effects": [],
+        "notes": []
+      }
+    },
+    {
+      "name": "Quick Feet and Scarf chain into x2.25",
+      "a": {
+        "species": "jolteon",
+        "sp": {
+          "spe": 1
+        },
+        "ability": "quick-feet",
+        "scarf": true,
+        "paralyzed": true
+      },
+      "b": {
+        "species": "latiasmega",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Timid"
+      },
+      "field": {},
+      "expected": {
+        "first": "a",
+        "a_speed": 340,
+        "b_speed": 178,
+        "decided_by": "speed",
+        "priority": {
+          "a": 0,
+          "b": 0
+        },
+        "trick_room": false,
+        "applied": {
+          "a": [
+            "quick-feet ×1.5 (paralysis)",
+            "Choice Scarf ×1.5"
+          ],
+          "b": [
+            "Mega (Latias-Mega)",
+            "Stat Alignment Timid (×1.1)"
+          ]
+        },
+        "partial": false,
+        "assumptions": [
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
+          "Equal final Speed is reported as a tie (the engine breaks it randomly)."
+        ],
+        "unmodeled_effects": [],
+        "notes": []
+      }
+    },
+    {
+      "name": "Unburden with Tailwind; Iron Ball",
+      "a": {
+        "species": "grafaiai",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Jolly",
+        "ability": "unburden",
+        "unburden_active": true,
+        "tailwind": true
+      },
+      "b": {
+        "species": "dondozo",
+        "sp": {
+          "spe": 32
+        },
+        "alignment": "Jolly",
+        "item": "iron-ball"
+      },
+      "field": {},
+      "expected": {
+        "first": "a",
+        "a_speed": 712,
+        "b_speed": 47,
+        "decided_by": "speed",
+        "priority": {
+          "a": 0,
+          "b": 0
+        },
+        "trick_room": false,
+        "applied": {
+          "a": [
+            "Stat Alignment Jolly (×1.1)",
+            "unburden ×2 (item lost)",
+            "Tailwind ×2"
+          ],
+          "b": [
+            "Stat Alignment Jolly (×1.1)",
+            "Iron Ball ×0.5"
+          ]
+        },
+        "partial": false,
+        "assumptions": [
+          "Priority comes from `move` (the move's bracket plus Prankster / Gale Wings / Grassy Glide) or, without a move, from the `priority` number you pass.",
+          "Speed abilities are applied from `ability` with `field.weather` / `field.terrain` / `status`: Swift Swim, Chlorophyll, Sand Rush, Slush Rush, Surge Surfer, Quick Feet, Slow Start, and Unburden (with unburden_active:true). Choice Scarf and Iron Ball come from `item`; Tailwind and paralysis from flags. An explicit `speed_mult` replaces the ability step.",
+          "All Speed multipliers are chained and applied once (round half down) after the Speed stage.",
+          "Trick Room reverses Speed order inside a priority bracket only; it never changes the bracket.",
           "Equal final Speed is reported as a tie (the engine breaks it randomly)."
         ],
         "unmodeled_effects": [],

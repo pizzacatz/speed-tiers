@@ -16,14 +16,16 @@ function fixture() {
     filters:{search:'',tags:[],mode:'any',onlyTagged:false,megas:true},theme:'auto',colWidths:{},guideDismissed:false};
 }
 for (const c of vectors.cases) test('MCP conformance: ' + c.name, () => {
-  const calc = (set, app = {}) => {
+  const calc = set => {
     const align = data.alignments.find(a => a.alignment === (set.alignment || 'Serious'));
     let spec = E.merge({sp:set.sp?.spe || 0, align:align.raises==='spe' ? 1 : align.lowers==='spe' ? -1 : 0,
-      stage:set.stage || 0, item:set.scarf ? 'scarf' : 'none', tailwind:!!set.tailwind, para:!!set.paralyzed, priority:set.priority || 0, abil:'off'}, app);
-    if (set.speed_mult === 2) spec.abil = 'swift-swim';
-    return E.compute(entities.get(set.species), spec, field, data.abilities);
+      stage:set.stage || 0, item:set.scarf ? 'scarf' : 'none', tailwind:!!set.tailwind, para:!!set.paralyzed, priority:set.priority || 0, abil:'off'});
+    if (set.item === 'iron-ball') spec.item = 'ironball';
+    if (set.ability) spec.abil = set.unburden_active ? 'unburden' : set.ability === 'slow-start' && set.slow_start_active !== false ? 'slow-start' : 'auto';
+    const weather = {sun:'sun',rain:'rain',sand:'sand',snow:'snow'}[c.field.weather] || null;
+    return E.compute(entities.get(set.species), spec, {...field, weather, eterrain:c.field.terrain==='electric'}, data.abilities);
   };
-  const a = calc(c.a, c.appA), b = calc(c.b, c.appB);
+  const a = calc(c.a), b = calc(c.b);
   assert.equal(a.speed,c.expected.a_speed); assert.equal(b.speed,c.expected.b_speed);
   const r=E.relation(a,b,!!c.field.trick_room);
   assert.equal(r==='faster'?'a':r==='slower'?'b':'tie',c.expected.first);
@@ -61,11 +63,29 @@ test('legacy migration preserves customizations and adds only newly available fo
   assert(warnings.some(w=>w.includes('Quick Powder')));
   assert.deepEqual(State.normalize(state,data).state,state);
 });
-test('full old catalogue migrates from 311 to 346 rows', () => {
+test('full old catalogue migrates from 311 to 378 rows', () => {
   const input=fixture();input.v=1;delete input.catalogue;input.anchors=[];
   input.rows=data.previousEntities.map((ent,i)=>({id:'r'+i,ent,tags:[],ov:{}}));
   const {state}=State.normalize(input,data);
-  assert.equal(state.rows.length,346);
+  assert.equal(state.rows.length,378);
+});
+test('an M-C setup gains only the M-D newcomers and keeps its customizations', () => {
+  const newcomers=new Set(['regigigas','heatranmega','greninjabond']);
+  const input=fixture();input.catalogue=input.catalogue.filter(id=>!newcomers.has(id));
+  const {state}=State.normalize(input,data);
+  assert.deepEqual(new Set(state.rows.slice(1).map(r=>r.ent)),newcomers);
+  assert.equal(state.rows[0].ov.sp,12);assert.equal(state.anchors.length,1);assert.equal(state.targets.length,1);
+});
+test('Slow Start is manual like Unburden: full Speed until switched on', () => {
+  const e=entities.get('regigigas'), max=E.merge({sp:32,align:1}), run=o=>E.compute(e,{...max,...o},field,data.abilities);
+  assert.equal(run({}).speed,167);assert.equal(run({abil:'on'}).speed,83);
+  assert.equal(run({abil:'on'}).ability.slug,'slow-start');
+});
+test('multipliers are chained and applied once, rounding half down', () => {
+  const e={spe:81,abil:['quick-feet']};
+  const c=E.compute(e,E.merge({item:'scarf',abil:'on'}),field,data.abilities);
+  assert.equal(c.speed,227);assert.equal(c.steps.at(-1).value,227); // Flooring after each step would give 226.
+  assert.equal(E.compute(e,E.merge({item:'scarf'}),field,data.abilities).speed,151); // 151.5 rounds down.
 });
 for (const [name,mutate] of [
   ['empty columns',s=>s.columns=[]], ['missing field',s=>delete s.field],
@@ -97,9 +117,9 @@ test('corrupt, oversized, and decompression-bomb links are rejected', async () =
   await assert.rejects(()=>State.ShareCodec.decode(code),/too large/);
 });
 test('data refresh is complete and aligns with MCP revision', () => {
-  assert.equal(data.meta.dataRevision,vectors.dataRevision);assert.equal(data.meta.species,264);assert.equal(data.meta.megas,82);
-  assert.equal(data.entities.length,346);assert.equal(entities.size,346);
-  for(const e of data.entities){assert(Number.isInteger(e.spe));assert(e.allAbil.length);for(const a of e.abil)assert(data.abilities[a]);}
+  assert.equal(data.meta.dataRevision,vectors.dataRevision);assert.equal(data.meta.species,290);assert.equal(data.meta.megas,88);
+  assert.equal(data.entities.length,378);assert.equal(entities.size,378);
+  for(const e of data.entities){assert(Number.isInteger(e.spe));assert(e.allAbil.length);assert(data.sprites[e.sprite],e.id);for(const a of e.abil)assert(data.abilities[a]);}
 });
 module.exports={fixture};
 test('focused comparison settings are validated along with imports', () => {

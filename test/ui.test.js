@@ -32,7 +32,7 @@ async function app(options={}) {
 }
 test('fresh app renders current roster, pins anchors and targets, and keeps targets fixed',async t=>{
   const a=await app();t.after(a.close);
-  assert.equal(a.d.querySelectorAll('tr[data-row]').length,346);assert.equal(a.q('#regulation').textContent,'M-C');
+  assert.equal(a.d.querySelectorAll('tr[data-row]').length,378);assert.equal(a.q('#regulation').textContent,'M-D');
   a.input('#search','Garchomp');
   const row=[...a.d.querySelectorAll('tr[data-row]')].find(r=>r.querySelector('.name').textContent==='Garchomp');
   row.querySelector('[data-act=pin]').click();
@@ -80,7 +80,7 @@ test('malformed shared state and storage failures preserve a usable app',async t
   const code=await ShareCodec.encode({format:'speed-tiers-link',version:1,state:{v:2,rows:[]}});
   const a=await app({hash:'#setup='+code});t.after(a.close);
   for(let i=0;i<50&&!a.q('#notice').textContent;i++)await new Promise(r=>setTimeout(r,10));
-  assert.match(a.q('#notice').textContent,/has not changed/);assert.equal(a.state().rows.length,346);
+  assert.match(a.q('#notice').textContent,/has not changed/);assert.equal(a.state().rows.length,378);
   const b=await app({blockStorage:true});t.after(b.close);b.click('#btnTR');b.flush();assert.match(b.q('#notice').textContent,/storage is unavailable/);assert.equal(b.q('#btnTR').getAttribute('aria-pressed'),'true');
   const c=await app({raw:'{broken'});t.after(c.close);c.flush();assert.equal(c.w.localStorage.getItem(LS+'.recovery'),'{broken');
   assert.deepEqual(a.errors,[]);assert.deepEqual(b.errors,[]);assert.deepEqual(c.errors,[]);
@@ -127,7 +127,7 @@ test('hover comparisons reserve space and remain readable after leaving the tabl
 test('Compare defaults to a focused matchup; hovering never changes selection',async t=>{
   const a=await app({compare:true});t.after(a.close);
   assert.equal(a.q('#compareView').hidden,false);assert.equal(a.q('#tiersView').hidden,true);
-  assert.equal(a.d.querySelectorAll('[data-rival]').length,346);
+  assert.equal(a.d.querySelectorAll('[data-rival]').length,378);
   assert.match(a.q('#cmpMine').textContent,/Garchomp/);assert.match(a.q('#cmpOpponent').textContent,/Lucario-Mega-Z/);
   const initial=a.q('#cmpResult').textContent;
   a.q('[data-rival=jolteon]').dispatchEvent(new a.w.MouseEvent('mouseover',{bubbles:true}));

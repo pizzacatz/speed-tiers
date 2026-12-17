@@ -1,6 +1,7 @@
-/* ===== Speed engine (pure) — Pokémon Champions Regulation M-C =====
+/* ===== Speed engine (pure) — Pokémon Champions Regulation M-D =====
  * Speed = floor((Base + 20 + SP) × alignMult), SP 0..32, align ∈ {-1,0,+1} → ×0.9/×1.0/×1.1
- * Modifiers, flooring after each: stage → ability → item → tailwind → paralysis
+ * Then the stage (floored), then ability, item, tailwind and paralysis chained into ONE multiplier
+ * that is applied once, rounding half down (101 × 1.5 × 1.5 = 227, not 226).
  */
 const Engine = (() => {
   const DEFAULT_SPEC = Object.freeze({
@@ -10,6 +11,9 @@ const Engine = (() => {
   const ITEM_LABEL = { none: '—', scarf: 'Choice Scarf', ironball: 'Iron Ball' };
   const STAGE_MULT = s => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
   const ALIGN_MULT = a => (a > 0 ? 1.1 : a < 0 ? 0.9 : 1);
+  // Game arithmetic: multipliers are integers over 4096, so there is no floating-point error.
+  const chain = (m, mult) => (m * Math.trunc(mult * 4096) + 2048) >> 12;
+  const applyChain = (v, m) => Math.floor((v * m + 2047) / 4096);
   const clampSp = v => Math.max(0, Math.min(32, v | 0));
 
   function merge(...layers) {
@@ -46,13 +50,17 @@ const Engine = (() => {
     let v = baseSpeed(entity.spe, spec.sp, spec.align);
     steps.push({ label: `Base ${entity.spe}+20+${clampSp(spec.sp)} SP ×${ALIGN_MULT(spec.align)}`, value: v });
     if (spec.stage) { v = Math.floor(v * STAGE_MULT(spec.stage) + 1e-9); steps.push({ label: `Stage ${spec.stage > 0 ? '+' : ''}${spec.stage}`, value: v }); }
+    const staged = v;
+    let m = 4096;
+    // Each step shows the running result; the last one is the exact final Speed.
+    const modify = (mult, label) => { m = chain(m, mult); v = applyChain(staged, m); steps.push({ label: `${label} ×${mult}`, value: v }); };
     const ab = activeAbility(entity, spec, field, ABILITIES);
-    if (ab) { v = Math.floor(v * ab.mult + 1e-9); steps.push({ label: `${ABILITIES[ab.slug].name} ×${ab.mult}`, value: v }); }
+    if (ab) modify(ab.mult, ABILITIES[ab.slug].name);
     const im = entity.mega ? 1 : ITEMS[spec.item] ?? 1;
     if (entity.mega && spec.item !== 'none') steps.push({ label: 'Mega Stone required; other held-item modifiers do not apply', value: v });
-    if (im !== 1) { v = Math.floor(v * im + 1e-9); steps.push({ label: `${ITEM_LABEL[spec.item]} ×${im}`, value: v }); }
-    if (tailwindOn(spec, field)) { v = Math.floor(v * 2 + 1e-9); steps.push({ label: 'Tailwind ×2', value: v }); }
-    if (spec.para && ab?.slug !== 'quick-feet') { v = Math.floor(v * 0.5 + 1e-9); steps.push({ label: 'Paralysis ×0.5', value: v }); }
+    if (im !== 1) modify(im, ITEM_LABEL[spec.item]);
+    if (tailwindOn(spec, field)) modify(2, 'Tailwind');
+    if (spec.para && ab?.slug !== 'quick-feet') modify(0.5, 'Paralysis');
     else if (spec.para) steps.push({ label: 'Quick Feet ignores paralysis penalty', value: v });
     return { speed: v, steps, priority: spec.priority | 0, ability: ab };
   }

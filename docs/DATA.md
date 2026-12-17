@@ -1,8 +1,8 @@
 # Embedded data
 
 `data/roster.json` is the committed offline snapshot obtained through the **champions-logic MCP**.
-Current revision: **b69c0ab9992b61c7**, version **M-C+2026-09-14**, server **5.0.0**.
-It contains **264 legal species/formes + 82 Mega forms**. Every species record was fetched with
+Current revision: **8a16dc39f1fcd619**, version **M-D+2026-12-14**, server **9.0.0**.
+It contains **290 legal species/formes + 88 Mega forms**. Every species record was fetched with
 `species_info`, including its Mega forms, base Speed, types, abilities, and sprite paths.
 Ability behavior comes from `ability_info`; alignments from `stat_alignment`; metadata from
 `server_info`. `query` is used only to enumerate species slugs, filtered by the active regulation.
@@ -19,7 +19,7 @@ previousEntities: original M-B entity IDs used for version-1 state migration
 
 Sprites are read only from the MCP-provided `assets.root` joined with each returned sprite path.
 Menu sprites are preferred, with shiny menu/front fallback; a missing Mega sprite can use its base
-species sprite. Current snapshot contains 345 distinct images. Sprites are cropped and scaled to
+species sprite, and a forme without art (Greninja-Bond) uses the species with its dex number. Current snapshot contains 374 distinct images. Sprites are cropped and scaled to
 56×56, encoded as WebP quality 85. No runtime image requests are made.
 
 `build.py` reads this snapshot and inlines it with `src/engine.js`, `src/state.js`, and `src/app.html`.
@@ -56,8 +56,8 @@ npm test
 ```
 
 6. Capture current `speed_order` results in `test/mcp-vectors.json`, including new Mega forms,
-   rounding and priority cases. `speed_order` accepts ability multipliers as flags; Quick Feet's
-   paralysis exception is taken from `ability_info` and represented explicitly in its fixture.
+   rounding and priority cases. Pass `ability` with `field` / `paralyzed` / `unburden_active` /
+   `slow_start_active` so the server applies the Speed ability itself.
 7. Commit the snapshot, source, fixtures and regenerated HTML, then push to publish through Pages.
 
 The metadata revision identifies exact upstream content; a date-based version alone is insufficient.

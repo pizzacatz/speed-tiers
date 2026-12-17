@@ -3,12 +3,12 @@
 > **Redesign branch:** this checkout introduces the focused Compare workspace. Open `speed-tiers.html`
 > locally to try it. The public site still runs `master`; see [redesign notes](docs/REDESIGN.md).
 
-A single-file, fully offline speed-tier calculator for **Pokémon Champions (Regulation M-C)**.
+A single-file, fully offline speed-tier calculator for **Pokémon Champions (Regulation M-D)**.
 
 **Use it online:** [Champions Speed Tiers](https://pizzacatz.github.io/speed-tiers/).
 
 **Use it offline:** download [`speed-tiers.html`](https://pizzacatz.github.io/speed-tiers/speed-tiers.html) and open it in any modern browser. No server, no network, no install.
-Everything (roster data, sprites, engine, UI) is embedded in that one file (~1.1 MB).
+Everything (roster data, sprites, engine, UI) is embedded in that one file (~1.3 MB).
 
 [Layout overview](docs/layout.txt)
 
@@ -16,7 +16,7 @@ Everything (roster data, sprites, engine, UI) is embedded in that one file (~1.1
 
 | Area | Details |
 |---|---|
-| Roster | Every Regulation M-C legal species and Mega form, with base Speed, types, speed-relevant abilities and menu sprite. |
+| Roster | Every Regulation M-D legal species and Mega form, with base Speed, types, speed-relevant abilities and menu sprite. |
 | Columns | Preset "what-if" specs shown side by side: **Min** (0 SP, −Spe), **Base** (0 SP, neutral — the in-game presented stat), **Max** (32 SP, +Spe), **Scarf**, **+1**, **−1**, **Tailwind**, **Scarf+TW**. Click a column to sort by it; hide, drag-reorder, edit, or add your own (e.g. *Max in Rain*). Columns default to content-fit width (nothing wraps or is clipped); drag a header's right edge to resize, double-click it to auto-fit. Widths are saved. |
 | Tags | Arbitrary labels with optional defaults. Seeded: **My Team** (side A), **Opponent** (side B), **Watchlist**, **Trick Room** (0 SP, −Spe), **Scarfer** (Choice Scarf). Filter rows by tag (any/all). |
 | Row overrides | Per-row facts (SP, alignment, stage, item, ability mode, Tailwind, paralysis, priority, side). Click a Pokémon's name to open the editor with a full step-by-step breakdown per column. |
@@ -33,9 +33,9 @@ Level 50, perfect IVs, **Stat Points** (SP, 0–32 per stat, ≤66 total) instea
 
 ```
 Speed = ⌊(Base + 20 + SP) × Alignment⌋        Alignment ∈ {×1.1, ×1.0, ×0.9}
-then, flooring after each step:
-  stage (+n → (2+n)/2, −n → 2/(2+n))  →  ability (×2 / ×1.5)  →  item (Scarf ×1.5, Iron Ball ×0.5)
-  →  Tailwind ×2  →  paralysis ×0.5
+then stage (+n → (2+n)/2, −n → 2/(2+n)), floored
+then ONE combined multiplier, applied once and rounded half down:
+  ability (×2 / ×1.5 / ×0.5) · item (Scarf ×1.5, Iron Ball ×0.5) · Tailwind ×2 · paralysis ×0.5
 Priority bracket first; Trick Room reverses order within a bracket.
 ```
 
@@ -81,7 +81,7 @@ The page footer shows the embedded data version/revision so you can tell which r
 
 ## Data & credits
 
-Species, Mega and ability data come from the `champions_logic` database (Regulation M-C).
+Species, Mega and ability data come from the `champions_logic` database (Regulation M-D).
 Pokémon and sprites belong to their respective owners, including Nintendo, Game Freak, and The Pokémon Company.
 This is an unofficial fan tool and is not affiliated with or endorsed by them.
 
@@ -99,13 +99,15 @@ the hosted app, use **Export** in the old copy and **Import** on the site.
 
 ## Accuracy and scope
 
-The committed MCP snapshot is **M-C+2026-09-14**, revision **b69c0ab9992b61c7**: **264 species/formes
-and 82 Mega forms**. Existing M-B setups migrate automatically, adding only newly introduced
+The committed MCP snapshot is **M-D+2026-12-14**, revision **8a16dc39f1fcd619**: **290 species/formes
+and 88 Mega forms**. Existing M-B and M-C setups migrate automatically, adding only newly introduced
 entries and retaining row overrides, tags, anchors, and targets.
 
 - Priority is checked before Speed, including in target suggestions and Trick Room.
 - Quick Feet ignores paralysis's Speed penalty; auto activates it when paralysis is selected.
   For another status, select Quick Feet as active. Unburden is activated manually after item loss.
+- Slow Start (Regigigas) is activated manually, like Unburden: rows show full Speed until you turn
+  the ability **on** for its ×0.5 during the first five turns.
 - Auto ability mode considers the entity's available Speed abilities. Select a specific active
   ability or **off** to model your actual set; this is not an ability-choice legality checker.
 - Mega forms require their stone, so Scarf and Iron Ball modifiers/suggestions do not apply to

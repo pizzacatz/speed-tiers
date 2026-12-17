@@ -14,9 +14,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 source = json.loads(pathlib.Path(sys.argv[1]).read_text())
 assets = pathlib.Path(source['assetsRoot'])
 conditions = {'chlorophyll': 'sun', 'swift-swim': 'rain', 'sand-rush': 'sand',
-              'slush-rush': 'snow', 'surge-surfer': 'eterrain', 'unburden': None, 'quick-feet': 'status'}
+              'slush-rush': 'snow', 'surge-surfer': 'eterrain', 'unburden': None, 'quick-feet': 'status',
+              'slow-start': None}  # None: switched on by hand
+multipliers = {'quick-feet': 1.5, 'slow-start': 0.5}
 abilities = {a['slug']: {'name': a['name'], 'description': a['short_desc'],
-             'mult': 1.5 if a['slug'] == 'quick-feet' else 2, 'cond': conditions[a['slug']]}
+             'mult': multipliers.get(a['slug'], 2), 'cond': conditions[a['slug']]}
              for a in source['abilities'] if a['slug'] in conditions}
 ability_slugs = {a['name']: a['slug'] for a in source['abilities']}
 sprites, sprite_indices = [], {}
@@ -38,14 +40,19 @@ def sprite(paths, fallback=None):
         sprites.append('data:image/webp;base64,' + base64.b64encode(output.getvalue()).decode())
     return sprite_indices[path]
 
-entities = []
+entities, mega_ids = [], set()
 for s in source['species']:
     assert s['found'], s
-    base_sprite = sprite(s['sprites'])
+    # A forme without its own art (Greninja-Bond) borrows the sprite of the species sharing its dex number.
+    base_sprite = sprite(s['sprites'], next((e['sprite'] for e in entities if e['dex'] == s['national_dex']), None))
     entities.append({'id': s['slug'], 'name': s['name'], 'dex': s['national_dex'], 'types': s['types'],
         'spe': s['base_stats']['spe'], 'abil': [a['slug'] for a in s['abilities'] if a['slug'] in abilities],
         'allAbil': [a['name'] for a in s['abilities']], 'mega': None, 'sprite': base_sprite})
     for m in s['mega_evolutions']:
+        # One Mega can serve several bases (Greninja and Greninja-Bond); list it once, under the first.
+        if m['slug'] in mega_ids:
+            continue
+        mega_ids.add(m['slug'])
         a = ability_slugs.get(m['ability_name'])
         entities.append({'id': m['slug'], 'name': m['name'], 'dex': s['national_dex'], 'types': m['types'],
             'spe': m['base_stats']['spe'], 'abil': [a] if a in abilities else [],

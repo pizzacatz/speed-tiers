@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Champions Speed Tiers</title>
-<meta name="description" content="Compare Pokémon Champions Speed tiers, plan teams, and share matchups with Regulation M-C data.">
+<meta name="description" content="Compare Pokémon Champions Speed tiers, plan teams, and share matchups with Regulation M-D data.">
 <style>
 /*__CSS__*/
 </style>
@@ -202,7 +202,7 @@ function render() {
   document.documentElement.dataset.theme = S.theme === 'auto' ? '' : S.theme;
   renderHeader(); renderToolbar(); renderTable(); renderDock(); renderGuide(); renderCompare();
   $('regulation').textContent = DATA.meta.regulation; $('setupName').textContent = S.name;
-  $('foot').innerHTML = `Data: Regulation ${esc(DATA.meta.regulation)} · ${esc(DATA.meta.dataVersion)} · rev ${esc(DATA.meta.dataRevision)} · ${DATA.meta.species} species + ${DATA.meta.megas} Megas · built ${esc(DATA.meta.built)} from champions-logic. Speed = ⌊(Base+20+SP)×Alignment⌋ then stage → ability → item → Tailwind → paralysis, flooring after each. Row facts (tags, overrides) override column presets for the fields they set.`;
+  $('foot').innerHTML = `Data: Regulation ${esc(DATA.meta.regulation)} · ${esc(DATA.meta.dataVersion)} · rev ${esc(DATA.meta.dataRevision)} · ${DATA.meta.species} species + ${DATA.meta.megas} Megas · built ${esc(DATA.meta.built)} from champions-logic. Speed = ⌊(Base+20+SP)×Alignment⌋ then stage (floored), then ability, item, Tailwind and paralysis as one combined multiplier, rounded half down. Row facts (tags, overrides) override column presets for the fields they set.`;
 }
 function renderHeader() {
   const f = S.field;
@@ -553,7 +553,7 @@ function addRowPicker() {
 }
 function helpModal() {
   modal(`<h2><span>How this works</span><button data-close>✕</button></h2>
-  <p><b>Formula (Champions, Level 50, perfect IVs):</b> Speed = ⌊(Base + 20 + SP) × Alignment⌋, SP 0–32 (≤66 total across stats), Alignment ×1.1 (Hasty/Jolly/Naive/Timid), ×1.0, or ×0.9. Then stage → ability → item → Tailwind → paralysis, flooring after each step. Trick Room reverses order within a priority bracket.</p>
+  <p><b>Formula (Champions, Level 50, perfect IVs):</b> Speed = ⌊(Base + 20 + SP) × Alignment⌋, SP 0–32 (≤66 total across stats), Alignment ×1.1 (Hasty/Jolly/Naive/Timid), ×1.0, or ×0.9. Then the stage multiplier, rounded down. Ability, item, Tailwind and paralysis are then combined into one multiplier and applied once, rounding to nearest with halves down. Unburden and Slow Start are off until you switch the ability on. Trick Room reverses order within a priority bracket.</p>
   <p><b>Columns</b> are preset “what-if” specs (Min, Base, Max, Scarf…). Click a header or chip to make it the <b>sort column</b>; the anchor comparison uses that column. Add your own (e.g. Max in Rain = ability active).</p>
   <p><b>Tags</b> describe rows (your team, opponents, scarfers…) and can carry defaults. <b>Overrides</b> on a single row are facts about that specific set. Precedence: global → column → tags (in order) → row override. A <span style="color:var(--anchor)">●</span> marks cells where a tag/override changed the column’s own preset.</p>
   <p><b>Anchors</b>: pin any row with its pin button. Each anchor gets its own column card in the dock, side by side (drag its handle to reorder), its own colored <i>vs</i> column in the table, and a colored divider showing where it sits. Edit an anchor's set live. Hover a row to see what each anchor needs to beat it.</p>

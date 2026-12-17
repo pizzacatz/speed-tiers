@@ -20,7 +20,7 @@ comparator(trickRoom)               → sort fn: priority desc, then speed desc 
 relation(a, b, trickRoom)           → 'faster' | 'tie' | 'slower' (a vs b, honoring priority + TR)
 solve(entity, spec, field, AB, target, trickRoom) → list of minimal tweaks that beat `target`
 ```
-`abil` modes: `auto` (fire only when the field satisfies the ability's condition, e.g. rain for Swift Swim), `on`, `off`.
+`abil` modes: `auto` (fire only when the field satisfies the ability's condition, e.g. rain for Swift Swim; Unburden and Slow Start have no condition and need `on`), `on`, `off`.
 `side` + `field.tailwind[side]` gives per-side Tailwind; `spec.tailwind` forces it.
 
 The engine is CommonJS-exported when `module` exists so `test/engine.test.js` can run it under node.
